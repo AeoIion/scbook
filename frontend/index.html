@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《商业地产决策理论与战略实践》智能问答</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- KaTeX 用于 $$..$$ / $..$ / \(..\) / \[..\] 公式渲染。?v=2 防 CDN 缓存 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css?v=2">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js?v=2"></script>
+  <style>
+    /* ============================================================
+       设计系统 — 变量
+    ============================================================ */
+    :root {
+      --bg:           #F7F7F8;
+      --surface:      #FFFFFF;
+      --surface-2:    #F5F5F6;
+      --border:       #E5E5E5;
+      --border-lite:  rgba(0,0,0,0.06);
+      --text:         #0D1117;
+      --text-2:       #4B5563;
+      --text-3:       #9CA3AF;
+      --brand:        #0A66FF;
+      --brand-dk:     #0052CC;
+      --brand-soft:   rgba(10,102,255,0.08);
+      --user-bg:      #0A66FF;
+      --good:         #0B7A4B;
+      --warn:         #B45309;
+      --sh-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --sh-md: 0 4px 14px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.04);
+      --sh-lg: 0 8px 28px rgba(0,0,0,0.09), 0 4px 8px rgba(0,0,0,0.04);
+      --r-sm:  10px;
+      --r-md:  16px;
+      --r-lg:  22px;
+      --r-xl:  28px;
+      --r-pill:999px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body { display: flex; flex-direction: column; }
+
+    /* ============================================================
+       布局
+    ============================================================ */
+    /* 全局根布局：sidebar + main 两栏 */
+    .root {
+      display: flex;
+      min-height: 100vh;
+      width: 100vw;
+    }
+
+    .app {
+      flex: 1;
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    /* ============================================================
+       Sidebar （Claude 风格）
+    ============================================================ */
+    .sidebar {
+      width: 264px;
+      flex-shrink: 0;
+      background: #FAFAFA;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: width 0.22s cubic-bezier(.4,0,.2,1), padding 0.22s ease;
+      overflow: hidden;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .sidebar.collapsed {
+      width: 0;
+      border-right: 0;
+    }
+    .sidebar-inner {
+      width: 264px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 14px 12px 12px;
+      box-sizing: border-box;
+    }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.005em;
+    }
+    .sidebar-collapse-btn {
+      width: 26px; height: 26px;
+      border: none; background: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text-3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .sidebar-collapse-btn:hover { background: rgba(0,0,0,.05); color: var(--text); }
+    .new-chat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .new-chat-btn:hover { background: var(--surface-2); border-color: #D4D4D4; }
+    .new-chat-btn::before {
+      content: "+";
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--text-2);
+    }
+
+    .conv-list {
+      flex: 1;
+      overflow-y: auto;
+      margin: 0 -4px;
+      padding: 0 4px;
+    }
+    .conv-list::-webkit-scrollbar { width: 6px; }
+    .conv-list::-webkit-scrollbar-thumb { background: rgba(0,0,0,.12); border-radius: 3px; }
+    .conv-group-title {
+      font-size: 11px;
+      color: var(--text-3);
+      font-weight: 500;
+      padding: 14px 8px 6px;
+      text-transform: none;
+    }
+    .conv-group-title:first-child { padding-top: 4px; }
+    .conv-item {
+      position: relative;
+      padding: 8px 30px 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.42;
+      transition: background 0.12s ease;
+      margin-bottom: 1px;
+    }
+    .conv-item:hover { background: rgba(0,0,0,.045); }
+    .conv-item.active { background: #E8E8E8; font-weight: 500; }
+    .conv-item .conv-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: block;
+    }
+    .conv-del-btn {
+      position: absolute;
+      right: 6px;
+      top: 8px;
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      border-radius: 5px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .conv-item:hover .conv-del-btn,
+    .conv-item.confirming .conv-del-btn { display: flex; }
+    .conv-del-btn:hover { background: rgba(220,38,38,.12); color: #DC2626; }
+    /* 内联删除确认行：点击 × 后展开 */
+    .conv-confirm {
+      display: none;
+      gap: 6px;
+      padding: 6px 4px 0;
+      animation: confirmDown 0.16s ease-out;
+    }
+    .conv-item.confirming .conv-confirm { display: flex; }
+    .conv-item.confirming { background: rgba(220,38,38,.05); }
+    .conv-confirm-btn {
+      flex: 1;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .conv-confirm-btn:hover { background: var(--surface-2); }
+    .conv-confirm-btn.danger {
+      background: #DC2626;
+      color: #fff;
+      border-color: #DC2626;
+    }
+    .conv-confirm-btn.danger:hover { background: #B91C1C; }
+    @keyframes confirmDown {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+    .conv-empty {
+      padding: 24px 12px;
+      font-size: 12px;
+      color: var(--text-3);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* 浮动展开按钮（侧栏收起时显示） */
+    .sidebar-open-btn {
+      position: fixed;
+      top: 16px;
+      left: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      cursor: pointer;
+      box-shadow: var(--sh-sm);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .sidebar-open-btn:hover { background: var(--surface-2); }
+    .sidebar.collapsed ~ .app .sidebar-open-btn,
+    body.sidebar-collapsed .sidebar-open-btn { display: flex; }
+
+    /* ============================================================
+       顶部栏
+    ============================================================ */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 0 20px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; }
+
+    .brand-mark {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: #0D1117;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 简洁闪电图标 */
+    .brand-mark::after {
+      content: "";
+      display: block;
+      width: 14px; height: 14px;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 1L3 8h4l-1 5 6-7H8l1-5z' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 1px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-3);
+      box-shadow: var(--sh-sm);
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--text-3);
+      transition: background .3s;
+    }
+
+    /* ============================================================
+       模块切换栏
+    ============================================================ */
+    .module-bar {
+      display: flex;
+      gap: 3px;
+      padding: 3px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--sh-sm);
+      align-self: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .module-btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 13px;
+      padding: 7px 15px;
+      background: transparent;
+      color: var(--text-3);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all .15s ease;
+      white-space: nowrap;
+    }
+
+    .module-btn:hover:not(.active) {
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+
+    .module-btn.active {
+      background: var(--text);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+
+    /* ============================================================
+       聊天区域
+    ============================================================ */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .chat-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 4px 2px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-behavior: smooth;
+    }
+
+    .chat-area::-webkit-scrollbar { width: 3px; }
+    .chat-area::-webkit-scrollbar-track { background: transparent; }
+    .chat-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--r-pill); }
+
+    /* ============================================================
+       欢迎页
+    ============================================================ */
+    .welcome {
+      margin: auto 0;
+      padding: 36px 40px;
+      border-radius: var(--r-xl);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--sh-md);
+      animation: fadeUp .38s ease;
+    }
+
+    .welcome h1 {
+      margin: 0;
+      font-size: clamp(22px, 3.2vw, 34px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1.12;
+    }
+
+    .welcome p {
+      margin: 12px 0 0;
+      max-width: 580px;
+      color: var(--text-2);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .welcome-card {
+      padding: 15px 16px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .welcome-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--sh-md);
+      border-color: rgba(10,102,255,0.18);
+      background: var(--surface);
+    }
+
+    .welcome-card h3 {
+      margin: 0 0 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .welcome-card p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--text-2);
+    }
+
+    /* ============================================================
+       消息气泡
+    ============================================================ */
+    .msg {
+      display: flex;
+      gap: 11px;
+      animation: fadeUp .28s ease;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+      max-width: 76%;
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      width: 100%;
+    }
+
+    /* AI bubble 充满剩余宽度 */
+    .msg.assistant .bubble { flex: 1; min-width: 0; }
+
+    .bubble {
+      padding: 15px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--sh-sm);
+      font-size: 14px;
+      line-height: 1.75;
+      border-radius: var(--r-xl);
+    }
+
+    .msg.user .bubble {
+      padding: 13px 17px;
+    }
+
+    .markdown { line-height: 1.82; font-size: 14px; }
+    .markdown p { margin: 0 0 10px; }
+    .markdown p:last-child { margin-bottom: 0; }
+    .markdown ul, .markdown ol { margin: 6px 0 10px 18px; padding-left: 4px; }
+    .markdown li { margin: 3px 0; }
+    /* 嵌套列表：缩进逐级递减，避免越缩越深 */
+    .markdown li > ul, .markdown li > ol { margin: 4px 0 4px 14px; padding-left: 0; }
+    .markdown li > ul > li > ul, .markdown li > ol > li > ol,
+    .markdown li > ul > li > ol, .markdown li > ol > li > ul { margin-left: 12px; }
+    .markdown strong { font-weight: 600; }
+    .markdown h1, .markdown h2, .markdown h3 {
+      margin: 14px 0 6px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+    .markdown code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: rgba(0,0,0,0.055);
+      font-family: "SF Mono","Fira Code",Consolas,monospace;
+      font-size: 12px;
+    }
+    .msg.user .markdown code { background: rgba(255,255,255,.18); }
+    /* 表格：可见的边框 + 合并单元格分割线 */
+    .markdown table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 10px 0;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .markdown thead { background: var(--surface-2); }
+    .markdown th, .markdown td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    .markdown th {
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-2);
+    }
+    .markdown tr:nth-child(even) td { background: rgba(0,0,0,0.012); }
+    .markdown table code { font-size: 12px; }
+    /* KaTeX 公式块：宽度自适应 + 水平滚动；上下留 padding 容纳分式高度 */
+    .markdown .math-block {
+      margin: 14px 0;
+      padding: 6px 0;          /* 给分子分母留空间 */
+      overflow-x: auto;
+      overflow-y: visible;     /* 不裁竖直方向（分数线/上下标可能超 line-height） */
+      max-width: 100%;
+      text-align: center;
+    }
+    .markdown .math-block .katex-display {
+      margin: 0;
+      padding: 0 4px;          /* 公式两端不贴边 */
+    }
+    .markdown .katex { font-size: 1.05em; }
+    .markdown .katex-display { font-size: 1.12em; overflow: visible; }
+    /* KaTeX 内部容器：避免溢出气泡 */
+    .markdown .katex-display > .katex { white-space: normal; }
+
+    /* ============================================================
+       AI 内部结构
+    ============================================================ */
+    .assistant-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .answer-stream { min-height: 22px; }
+
+    /* 占位（思考中）：三个跳动点 */
+    .answer-placeholder {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-3);
+      font-size: 13px;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .dots i {
+      display: inline-block;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--text-3);
+      animation: dotBounce 1.3s ease-in-out infinite;
+      font-style: normal;
+    }
+    .dots i:nth-child(2) { animation-delay: .14s; }
+    .dots i:nth-child(3) { animation-delay: .28s; }
+
+    @keyframes dotBounce {
+      0%, 55%, 100% { transform: translateY(0); opacity: .4; }
+      28% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* ============================================================
+       搜索轨迹折叠面板
+    ============================================================ */
+    .trace-details {
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .trace-summary {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      user-select: none;
+      transition: background .12s;
+    }
+
+    .trace-summary::-webkit-details-marker { display: none; }
+    .trace-summary:hover { background: var(--surface-2); }
+
+    .trace-details[open] .trace-summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .trace-summary-icon {
+      font-style: normal;
+      font-size: 12px;
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .trace-summary-label {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .trace-summary-chevron {
+      font-size: 13px;
+      color: var(--text-3);
+      transition: transform .2s ease;
+      flex-shrink: 0;
+    }
+
+    .trace-details[open] .trace-summary-chevron { transform: rotate(90deg); }
+
+    .trace-body {
+      padding: 8px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* ── 扁平轨迹条目 ── */
+    .trace-line {
+      margin: 0;
+      padding: 2px 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-2);
+    }
+    .trace-decision { font-weight: 500; color: var(--text); }
+    .trace-reason {
+      font-size: 12px;
+      border-left: 2px solid var(--border);
+      padding: 1px 0 1px 12px;
+      margin: 0 14px;
+    }
+    .trace-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+    .trace-round-item {
+      margin: 0 8px;
+      padding: 9px 12px;
+      border-radius: var(--r-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-lite);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .trace-search-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .tsi-icon { font-size: 14px; flex-shrink: 0; }
+    .tsi-text strong { font-weight: 600; }
+    .trace-query-pills { margin: 0; }
+    .trace-done-line {
+      padding: 3px 14px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--good);
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .25; }
+    }
+    .trace-icon-streaming { animation: pulse-dot 1.2s ease infinite; }
+
+    /* ============================================================
+       轨迹子组件
+    ============================================================ */
+    .trace-card {
+      border-radius: var(--r-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-lite);
+      padding: 10px 12px;
+    }
+
+    .trace-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--text-3);
+      margin-bottom: 5px;
+    }
+
+    .trace-text, .trace-meta {
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--text-2);
+    }
+    .trace-meta { color: var(--text-3); margin-top: 3px; }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid rgba(10,102,255,.12);
+    }
+
+    .pill.good {
+      color: var(--good);
+      background: rgba(11,122,75,.08);
+      border-color: rgba(11,122,75,.14);
+    }
+    .pill.warn {
+      color: var(--warn);
+      background: rgba(180,83,9,.08);
+      border-color: rgba(180,83,9,.14);
+    }
+
+    .round-card {
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .round-head {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-lite);
+      background: var(--surface-2);
+    }
+    .round-title { font-size: 12px; font-weight: 700; color: var(--text); }
+
+    .round-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    details.fold {
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-lite);
+      overflow: hidden;
+    }
+
+    details.fold summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface-2);
+      user-select: none;
+      transition: background .12s;
+    }
+    details.fold summary::-webkit-details-marker { display: none; }
+    details.fold summary:hover { background: rgba(0,0,0,.04); }
+    details.fold[open] summary { border-bottom: 1px solid var(--border-lite); }
+
+    .fold-body {
+      padding: 9px 11px;
+      background: var(--surface);
+    }
+
+    .query-list, .result-list, .source-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .query-card, .result-card {
+      border-radius: 8px;
+      border: 1px solid var(--border-lite);
+      background: var(--surface-2);
+      padding: 9px 11px;
+    }
+
+    .query-title, .result-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .query-meta, .result-meta, .result-snippet {
+      margin-top: 3px;
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--text-3);
+    }
+
+    .result-snippet {
+      color: var(--text-2);
+      background: var(--surface);
+      border-radius: 7px;
+      padding: 7px 9px;
+      border: 1px solid var(--border-lite);
+      white-space: pre-wrap;
+      margin-top: 5px;
+    }
+
+    /* ============================================================
+       来源面板
+    ============================================================ */
+    .sources-panel {
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .sources-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border-lite);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--text-3);
+      background: var(--surface-2);
+    }
+
+    .source-list { padding: 9px 11px; }
+
+    .source-item {
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--text-2);
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-lite);
+      background: var(--surface-2);
+    }
+
+    /* ============================================================
+       输入区域
+    ============================================================ */
+    .composer-shell {
+      position: sticky;
+      bottom: 0;
+      padding-top: 10px;
+      background: linear-gradient(to bottom, transparent, var(--bg) 26%, var(--bg));
+    }
+
+    .session-bar {
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-3);
+      padding: 0 4px 5px;
+    }
+
+    .composer {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      padding: 12px 14px;
+      border-radius: var(--r-xl);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--sh-md);
+      transition: box-shadow .2s, border-color .2s;
+    }
+
+    .composer:focus-within {
+      box-shadow: var(--sh-lg), 0 0 0 3px rgba(10,102,255,.09);
+      border-color: rgba(10,102,255,.28);
+    }
+
+    textarea {
+      flex: 1;
+      min-height: 50px;
+      max-height: 150px;
+      resize: none;
+      border: none;
+      outline: none;
+      background: transparent;
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text);
+      padding: 2px 4px;
+    }
+
+    textarea::placeholder { color: var(--text-3); }
+
+    .composer-actions {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      height: 40px;
+      border-radius: 13px;
+      padding: 0 13px;
+      background: var(--surface-2);
+      color: var(--text-2);
+      transition: all .15s ease;
+    }
+
+    .ghost-btn:hover {
+      background: var(--border);
+      color: var(--text);
+      transform: scale(1.03);
+    }
+
+    .send-btn {
+      border: none;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      height: 40px;
+      min-width: 64px;
+      border-radius: 13px;
+      padding: 0 16px;
+      color: #fff;
+      background: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,.18);
+      transition: all .15s ease;
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: #1a2332;
+      transform: scale(1.04);
+      box-shadow: 0 4px 14px rgba(0,0,0,.22);
+    }
+
+    .send-btn:active:not(:disabled) { transform: scale(0.96); }
+
+    .send-btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* ============================================================
+       动画
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0);     }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ============================================================
+       题库练习
+    ============================================================ */
+    .quiz-panel {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 4px 2px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .quiz-panel::-webkit-scrollbar { width: 3px; }
+    .quiz-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--r-pill); }
+
+    .quiz-config {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--sh-sm);
+      padding: 22px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .quiz-config h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+    .quiz-config .qc-sub {
+      margin: -10px 0 0;
+      color: var(--text-2);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .qc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .qc-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -.005em;
+    }
+    .qc-segment {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      padding: 3px;
+      align-self: flex-start;
+    }
+    .qc-segment button {
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-3);
+      font: inherit;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      transition: all .15s ease;
+    }
+    .qc-segment button.active {
+      background: var(--text);
+      color: #fff;
+      font-weight: 600;
+    }
+    .qc-segment button:hover:not(.active) {
+      color: var(--text-2);
+    }
+    .qc-textarea {
+      width: 100%;
+      min-height: 64px;
+      max-height: 200px;
+      padding: 11px 13px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      font: inherit;
+      font-size: 14px;
+      resize: vertical;
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color .15s ease;
+      box-sizing: border-box;
+    }
+    .qc-textarea:focus { outline: none; border-color: var(--brand); }
+    .qc-helper {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    /* 章节多选下拉 */
+    .ms-wrap { position: relative; }
+    .ms-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: border-color .15s ease;
+    }
+    .ms-trigger:hover { border-color: #cdcdcd; }
+    .ms-trigger.is-open { border-color: var(--brand); }
+    .ms-trigger-text { flex: 1; color: var(--text); }
+    .ms-trigger-text.is-empty { color: var(--text-3); }
+    .ms-trigger-chevron { color: var(--text-3); font-size: 14px; transition: transform .2s ease; }
+    .ms-wrap.is-open .ms-trigger-chevron { transform: rotate(180deg); }
+
+    .ms-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      box-shadow: var(--sh-md);
+      z-index: 30;
+      max-height: 320px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ms-wrap.is-open .ms-dropdown { display: flex; }
+    .ms-toolbar {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-lite);
+      background: var(--surface-2);
+    }
+    .ms-toolbar button {
+      border: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      padding: 4px 10px;
+      font: inherit;
+      font-size: 12px;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+    .ms-toolbar button:hover { color: var(--text); border-color: #cdcdcd; }
+    .ms-list {
+      overflow-y: auto;
+      max-height: 260px;
+      padding: 4px 0;
+    }
+    .ms-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .ms-item:hover { background: rgba(0,0,0,.04); }
+    .ms-item input[type="checkbox"] {
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+    .ms-item-count {
+      margin-left: auto;
+      color: var(--text-3);
+      font-size: 12px;
+    }
+
+    .quiz-go-btn {
+      align-self: flex-end;
+      padding: 10px 20px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s ease, transform .1s ease;
+    }
+    .quiz-go-btn:hover:not(:disabled) { background: var(--brand-dk); }
+    .quiz-go-btn:disabled { background: #B7C2D6; cursor: not-allowed; }
+    .quiz-go-btn:active:not(:disabled) { transform: scale(0.98); }
+
+    /* 题目卡片 */
+    .quiz-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .quiz-status {
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      color: var(--text-2);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .quiz-status::before {
+      content: "◌";
+      animation: spin 1.4s linear infinite;
+      color: var(--brand);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--sh-sm);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeUp .3s ease;
+    }
+    .qc-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .qc-num {
+      flex: 0 0 auto;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--text);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qc-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 2px 10px;
+      border-radius: var(--r-pill);
+    }
+    .qc-question {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .qc-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .qc-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1.55;
+      transition: all .12s ease;
+      background: var(--surface);
+    }
+    .qc-option:hover { border-color: var(--brand); background: var(--brand-soft); }
+    .qc-option.selected {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--text);
+    }
+    .qc-option input[type="radio"] {
+      flex: 0 0 auto;
+      margin-top: 3px;
+      accent-color: var(--brand);
+    }
+    .qc-option.locked { cursor: default; }
+    .qc-option.locked:hover { background: var(--surface); border-color: var(--border); }
+    .qc-option.locked.selected { background: var(--brand-soft); border-color: var(--brand); }
+
+    .qc-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .qc-submit {
+      padding: 8px 18px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: var(--text);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .qc-submit:disabled { background: #B7C2D6; cursor: not-allowed; }
+    .qc-submit:hover:not(:disabled) { background: #1a1f2a; }
+
+    /* 评分卡片 */
+    .grade-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+      animation: fadeUp .3s ease;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .grade-card.is-correct { border-color: #BBE7CD; background: #F1FAF4; }
+    .grade-card.is-wrong   { border-color: #F5C6CB; background: #FCF1F1; }
+    .grade-card .markdown h2 { margin: 6px 0 6px; font-size: 14px; font-weight: 600; }
+    .grade-card .markdown p, .grade-card .markdown li { font-size: 13.5px; }
+
+    .ref-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .ref-card {
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 11px 13px;
+      background: var(--surface);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .ref-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .ref-badge {
+      padding: 1px 9px;
+      font-size: 11.5px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .ref-badge.kb { background: var(--brand-soft); color: var(--brand-dk); border-color: rgba(10,102,255,.2); }
+    .ref-content {
+      color: var(--text-2);
+      max-height: 360px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    /* 原文出处里渲染的 markdown 元素，要克制不要喧宾夺主 */
+    .ref-content h1, .ref-content h2, .ref-content h3, .ref-content h4 {
+      margin: 10px 0 4px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .ref-content h1 { font-size: 14px; }
+    .ref-content h2 { font-size: 13.5px; }
+    .ref-content h3 { font-size: 13px; }
+    .ref-content h4 { font-size: 13px; color: var(--text-2); }
+    .ref-content p { margin: 6px 0; }
+    .ref-content ul, .ref-content ol { margin: 6px 0; padding-left: 22px; }
+    .ref-content li { margin: 2px 0; }
+    .ref-content blockquote {
+      margin: 6px 0;
+      padding: 4px 12px;
+      border-left: 3px solid var(--border);
+      color: var(--text-3);
+      background: var(--surface-2);
+      border-radius: 4px;
+    }
+    .ref-content strong { color: var(--text); }
+    .ref-content code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+    .ref-content table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 12.5px;
+    }
+    .ref-content th, .ref-content td {
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+    }
+    .ref-content .math-block { margin: 8px 0; overflow-x: auto; }
+    .ref-content .katex { font-size: 1em; }
+
+    .qc-answer-key {
+      margin-top: 6px;
+      padding: 10px 12px;
+      background: rgba(11,122,75,0.06);
+      border-left: 3px solid var(--good);
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-2);
+    }
+    .qc-answer-key strong { color: var(--good); }
+
+    .quiz-error {
+      padding: 12px 16px;
+      border-radius: var(--r-md);
+      border: 1px solid #F5C6CB;
+      background: #FCF1F1;
+      color: #7a1f1f;
+      font-size: 13.5px;
+    }
+
+    /* ============================================================
+       响应式
+    ============================================================ */
+    @media (max-width: 640px) {
+      .app { width: calc(100vw - 18px); padding-top: 14px; }
+      .topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .msg.user { max-width: 88%; }
+      .welcome { padding: 24px 20px; }
+      .composer { padding: 10px 12px; border-radius: var(--r-lg); }
+      .ghost-btn { display: none; }
+      .quiz-config { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="root">
+  <!-- ===== 左侧 Sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <span class="sidebar-title">对话历史</span>
+        <button class="sidebar-collapse-btn" onclick="toggleSidebar()" title="收起侧栏">«</button>
+      </div>
+      <button class="new-chat-btn" onclick="startNewChat()">新对话</button>
+      <div class="conv-list" id="convList">
+        <div class="conv-empty">暂无历史对话<br/>提一个问题开始吧</div>
+      </div>
+    </div>
+  </aside>
+  <button class="sidebar-open-btn" id="sidebarOpenBtn" onclick="toggleSidebar()" title="打开侧栏">☰</button>
+
+  <div class="app">
+
+    <!-- 顶部栏 -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <div class="brand-title">《商业地产决策理论与战略实践》问答</div>
+          <div class="brand-subtitle">王玮 著 · 实时展示决策 · 搜索轨迹 · 参考来源</div>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">正在连接服务</span>
+      </div>
+    </div>
+
+    <!-- 模块切换 -->
+    <div class="module-bar">
+      <button class="module-btn active" data-module="auto"      onclick="switchModule('auto')">自动识别</button>
+      <button class="module-btn"        data-module="concept"   onclick="switchModule('concept')">概念理论</button>
+      <button class="module-btn"        data-module="case"      onclick="switchModule('case')">案例应用</button>
+      <button class="module-btn"        data-module="quiz"      onclick="switchModule('quiz')">题库练习</button>
+    </div>
+
+    <!-- 聊天区 -->
+    <div class="stage" id="chatStage">
+      <div class="chat-area" id="chatArea"></div>
+    </div>
+
+    <!-- 输入区 -->
+    <div class="composer-shell" id="composerShell">
+      <div class="session-bar" id="sessionInfo">—</div>
+      <div class="composer">
+        <textarea
+          id="inputBox"
+          placeholder="输入问题，系统将自动决策、搜索并实时展示轨迹。Enter 发送，Shift+Enter 换行。"
+          oninput="autoResize(this)"
+          onkeydown="handleKey(event)"></textarea>
+        <div class="composer-actions">
+          <button class="ghost-btn" onclick="resetChat()">清空</button>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">发送</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 题库练习面板（默认隐藏，切到 quiz tab 才显示） -->
+    <div class="quiz-panel" id="quizPanel" style="display:none;">
+      <div class="quiz-config">
+        <h2>题库练习</h2>
+        <p class="qc-sub">按章节随机出题，或者输入指令让系统按主题出题。每题先作答，再给出对错/评分与原文出处。</p>
+
+        <div class="qc-row">
+          <div class="qc-label">出题来源</div>
+          <div class="qc-segment" id="quizModeSeg">
+            <button data-mode="chapter" class="active" onclick="setQuizMode('chapter')">按章节随机</button>
+            <button data-mode="instruction" onclick="setQuizMode('instruction')">按指令出题</button>
+          </div>
+        </div>
+
+        <!-- 章节多选下拉（mode=chapter） -->
+        <div class="qc-row" id="quizChapterRow">
+          <div class="qc-label">章节范围（可多选）</div>
+          <div class="ms-wrap" id="quizChapterMs">
+            <div class="ms-trigger" onclick="toggleChapterDropdown(event)">
+              <span class="ms-trigger-text is-empty" id="quizChapterTriggerText">加载中…</span>
+              <span class="ms-trigger-chevron">▾</span>
+            </div>
+            <div class="ms-dropdown">
+              <div class="ms-toolbar">
+                <button type="button" onclick="quizChapterSelectAll(true)">全选</button>
+                <button type="button" onclick="quizChapterSelectAll(false)">清空</button>
+                <button type="button" onclick="quizChapterInvert()">反选</button>
+              </div>
+              <div class="ms-list" id="quizChapterList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 指令输入（mode=instruction） -->
+        <div class="qc-row" id="quizInstructionRow" style="display:none;">
+          <div class="qc-label">出题指令</div>
+          <textarea
+            id="quizInstruction"
+            class="qc-textarea"
+            placeholder="例如：考我西田悉尼项目相关的案例细节；或：考一道关于 Cap Rate 计算的题。"></textarea>
+          <div class="qc-helper">系统会按指令检索原文片段，再据此出题。</div>
+        </div>
+
+        <div class="qc-row">
+          <div class="qc-label">题型</div>
+          <div class="qc-segment" id="quizTypeSeg">
+            <button data-qtype="mcq"   class="active" onclick="setQuizType('mcq')">选择题</button>
+            <button data-qtype="short"               onclick="setQuizType('short')">简答题</button>
+          </div>
+        </div>
+
+        <div class="qc-row">
+          <div class="qc-label">难度</div>
+          <div class="qc-segment" id="quizDifficultySeg">
+            <button data-diff="easy"                  onclick="setQuizDifficulty('easy')">简单</button>
+            <button data-diff="medium" class="active" onclick="setQuizDifficulty('medium')">中等</button>
+            <button data-diff="hard"                  onclick="setQuizDifficulty('hard')">困难</button>
+          </div>
+          <div class="qc-helper" id="quizDifficultyHint">综合题：把同章/相关节的 2-3 段原文事实关联起来作答。</div>
+        </div>
+
+        <div class="qc-row">
+          <div class="qc-label">题数</div>
+          <div class="qc-segment" id="quizCountSeg">
+            <button data-count="1" class="active" onclick="setQuizCount(1)">1</button>
+            <button data-count="2"                onclick="setQuizCount(2)">2</button>
+            <button data-count="3"                onclick="setQuizCount(3)">3</button>
+            <button data-count="4"                onclick="setQuizCount(4)">4</button>
+            <button data-count="5"                onclick="setQuizCount(5)">5</button>
+          </div>
+        </div>
+
+        <button class="quiz-go-btn" id="quizGoBtn" onclick="generateQuiz()">开始出题</button>
+      </div>
+
+      <div class="quiz-stream" id="quizStream"></div>
+    </div>
+  </div>
+  </div> <!-- /.root -->
+
+  <script>
+    marked.setOptions({ breaks: true, gfm: true });
+
+    /* ── 公式渲染：先抽公式 → marked 解析 → 把渲染好的公式塞回 ──
+       marked 默认把 $$...$$ 中间的换行变成 <br>、整块包进 <p>，
+       会让 KaTeX 的 auto-render 找不到完整定界符。所以必须先 protect。
+    */
+    function _renderOneMath(content, displayMode) {
+      try {
+        if (typeof katex === "undefined") {
+          // KaTeX 还没加载就先回退成等宽代码（罕见，defer 通常已就绪）
+          return `<code>${displayMode ? "$$" : "$"}${escapeHtml(content)}${displayMode ? "$$" : "$"}</code>`;
+        }
+        return katex.renderToString(content.trim(), {
+          displayMode,
+          throwOnError: false,
+          strict: "ignore",
+          output: "html",
+        });
+      } catch (e) {
+        return `<code>${escapeHtml(content)}</code>`;
+      }
+    }
+
+    function renderMarkdownWithMath(target, text) {
+      const blocks = [];
+      let s = String(text || "");
+      // 1) 块级 $$ ... $$（多行）
+      s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_m, c) => {
+        blocks.push({ display: true, content: c });
+        return `
+
+MATHBLOCK${blocks.length - 1}ENDMATH
+
+`;
+      });
+      // 2) 块级 \[ ... \]
+      s = s.replace(/\\\[([\s\S]+?)\\\]/g, (_m, c) => {
+        blocks.push({ display: true, content: c });
+        return `
+
+MATHBLOCK${blocks.length - 1}ENDMATH
+
+`;
+      });
+      // 3) 行内 \( ... \)
+      s = s.replace(/\\\(([\s\S]+?)\\\)/g, (_m, c) => {
+        blocks.push({ display: false, content: c });
+        return `MATHINLINE${blocks.length - 1}ENDMATH`;
+      });
+      // 4) 行内 $ ... $（避开纯数字货币 / 跨行 / 空内容）
+      s = s.replace(/\$([^\$\n]{1,200}?)\$/g, (m, c) => {
+        const trimmed = c.trim();
+        if (!trimmed) return m;
+        // 看起来像货币（纯数字或以数字开头）→ 不当公式
+        if (/^\d[\d.,\s]*$/.test(trimmed)) return m;
+        blocks.push({ display: false, content: c });
+        return `MATHINLINE${blocks.length - 1}ENDMATH`;
+      });
+
+      // 用 marked 解析剩下的 markdown
+      let html = marked.parse(s);
+
+      // 把占位符替换回 KaTeX 渲染结果
+      // 块级：marked 通常把占位符自己包成 <p>...</p>，整体替换以避免 div-in-p 不合法
+      html = html.replace(/<p>\s*MATHBLOCK(\d+)ENDMATH\s*<\/p>/g, (_m, idx) => {
+        const b = blocks[+idx];
+        return `<div class="math-block">${_renderOneMath(b.content, true)}</div>`;
+      });
+      // 兜底（罕见非 <p> 包裹场景，如表格单元里）
+      html = html.replace(/MATHBLOCK(\d+)ENDMATH/g, (_m, idx) => {
+        const b = blocks[+idx];
+        return `<div class="math-block">${_renderOneMath(b.content, true)}</div>`;
+      });
+      html = html.replace(/MATHINLINE(\d+)ENDMATH/g, (_m, idx) => {
+        const b = blocks[+idx];
+        return _renderOneMath(b.content, false);
+      });
+
+      target.innerHTML = html;
+    }
+
+    /* ── <details> 平滑展开 / 收起动画（委托） ── */
+    document.addEventListener('click', function(e) {
+      const summary = e.target.closest('summary');
+      if (!summary) return;
+      const det = summary.parentElement;
+      if (!det || det.tagName !== 'DETAILS') return;
+
+      // 找到第一个非 summary 的子元素作为内容区
+      const content = Array.from(det.children).find(c => c.tagName !== 'SUMMARY');
+      if (!content) return;
+
+      e.preventDefault(); // 阻止浏览器默认切换行为
+      if (det.dataset.closing) return; // 收起动画进行中，忽略
+
+      const DURATION_OPEN  = 'max-height 0.42s cubic-bezier(0.4,0,0.2,1), opacity 0.32s ease';
+      const DURATION_CLOSE = 'max-height 0.38s cubic-bezier(0.4,0,0.2,1), opacity 0.28s ease';
+
+      if (det.open) {
+        /* 收起 */
+        const sh = content.scrollHeight;
+        content.style.overflow   = 'hidden';
+        content.style.maxHeight  = sh + 'px';
+        content.style.opacity    = '1';
+        content.style.transition = '';
+        // 双 rAF 确保浏览器先绘制初始态
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          content.style.transition = DURATION_CLOSE;
+          content.style.maxHeight  = '0';
+          content.style.opacity    = '0';
+          content.addEventListener('transitionend', function onEnd(ev) {
+            if (ev.propertyName !== 'max-height') return;
+            content.removeEventListener('transitionend', onEnd);
+            det.removeAttribute('open');
+            content.style.cssText = '';
+          });
+        }));
+      } else {
+        /* 展开 */
+        det.setAttribute('open', '');
+        content.style.overflow   = 'hidden';
+        content.style.maxHeight  = '0';
+        content.style.opacity    = '0';
+        content.style.transition = '';
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          content.style.transition = DURATION_OPEN;
+          content.style.maxHeight  = content.scrollHeight + 'px';
+          content.style.opacity    = '1';
+          content.addEventListener('transitionend', function onEnd(ev) {
+            if (ev.propertyName !== 'max-height') return;
+            content.removeEventListener('transitionend', onEnd);
+            content.style.cssText = ''; // 清除内联样式，还原正常流
+          });
+        }));
+      }
+    }, true); // capture 阶段拦截，优先于浏览器默认行为
+
+    const API = "";
+    let sessionId = null;
+    let currentModule = "auto";
+    let streaming = false;
+
+    /* ── 状态点 ── */
+    function setStatus(text, tone = "default") {
+      document.getElementById("statusText").textContent = text;
+      const dot = document.getElementById("statusDot");
+      dot.style.background =
+        tone === "good" ? "#22C55E" :
+        tone === "bad"  ? "#EF4444" :
+        tone === "warn" ? "#F59E0B" :
+        "var(--text-3)";
+    }
+
+    /* ── 欢迎页内容 ── */
+    function getWelcomeCopy() {
+      const copy = {
+        auto: {
+          title: "提一个关于本书的问题，系统边想边搜。",
+          text: "自动判断直接搜索还是追问，实时展示每轮搜索提示词、命中片段与原文出处，最后给出基于书本的回答。",
+          cards: [
+            ["概念理论", "购物中心的定义、中心地理论、资本化率、克莱伯定律……"],
+            ["案例应用", "西田悉尼 7→56 亿、墨尔本格兰改造、苏宁云店反例……"]
+          ]
+        },
+        concept: {
+          title: "概念理论模式",
+          text: "聚焦书中的概念定义、核心理论、人物/年代、公式与术语。",
+          cards: [
+            ["示例 1", "作者王玮怎么定义购物中心？和 ICSC 的定义有什么区别？"],
+            ["示例 2", "中心地理论的购物限程和需求门槛是什么？谁在哪一年提出的？"],
+            ["示例 3", "Cap Rate 由哪两部分构成？为什么 Cap Rate 减半估值就翻倍？"]
+          ]
+        },
+        case: {
+          title: "案例应用模式",
+          text: "聚焦书中的具体案例、计算题、对比诊断、实战推演。",
+          cards: [
+            ["示例 1", "西田集团是怎么把悉尼项目从 7 亿做到 56 亿的？"],
+            ["示例 2", "苏宁云店为什么是负外部性反例？七宝赏味市集为什么是正例？"],
+            ["示例 3", "6 万人商圈、人均年消费 3 万、坪效 1 万，能建多大购物中心？"]
+          ]
+        }
+      };
+      return copy[currentModule] || copy.auto;
+    }
+
+    function renderWelcome() {
+      const chatArea = document.getElementById("chatArea");
+      const copy = getWelcomeCopy();
+      chatArea.innerHTML = `
+        <div class="welcome">
+          <h1>${escapeHtml(copy.title)}</h1>
+          <p>${escapeHtml(copy.text)}</p>
+          <div class="welcome-grid">
+            ${copy.cards.map(([title, text]) => `
+              <div class="welcome-card">
+                <h3>${escapeHtml(title)}</h3>
+                <p>${escapeHtml(text)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function clearWelcomeIfNeeded() {
+      const w = document.querySelector(".welcome");
+      if (w) w.remove();
+    }
+
+    function switchModule(module) {
+      currentModule = module;
+      document.querySelectorAll(".module-btn").forEach(b => b.classList.remove("active"));
+      document.querySelector(`[data-module="${module}"]`).classList.add("active");
+
+      const chatStage     = document.getElementById("chatStage");
+      const composerShell = document.getElementById("composerShell");
+      const quizPanel     = document.getElementById("quizPanel");
+
+      if (module === "quiz") {
+        if (chatStage)     chatStage.style.display = "none";
+        if (composerShell) composerShell.style.display = "none";
+        if (quizPanel)     quizPanel.style.display = "flex";
+        ensureChaptersLoaded();
+      } else {
+        if (chatStage)     chatStage.style.display = "";
+        if (composerShell) composerShell.style.display = "";
+        if (quizPanel)     quizPanel.style.display = "none";
+        // 仅在欢迎页（无对话）时重渲染欢迎卡片；有消息则保留当前会话
+        const hasMessages = !!document.querySelector("#chatArea .msg, #chatArea .assistant-shell");
+        if (!hasMessages) renderWelcome();
+      }
+    }
+
+    function resetChat() {
+      sessionId = null;
+      document.getElementById("sessionInfo").textContent = "—";
+      document.querySelectorAll(".conv-item.active").forEach(el => el.classList.remove("active"));
+      renderWelcome();
+    }
+
+    /* ============================================================
+       Sidebar / 对话历史
+    ============================================================ */
+    function toggleSidebar() {
+      const sb = document.getElementById("sidebar");
+      sb.classList.toggle("collapsed");
+      const collapsed = sb.classList.contains("collapsed");
+      document.body.classList.toggle("sidebar-collapsed", collapsed);
+      try { localStorage.setItem("scbook_sidebar_collapsed", collapsed ? "1" : "0"); } catch(e){}
+    }
+
+    function startNewChat() {
+      resetChat();
+      document.getElementById("inputBox").focus();
+    }
+
+    function _timeBucket(iso) {
+      if (!iso) return "更早";
+      const t = new Date(iso).getTime();
+      const now = Date.now();
+      const dayMs = 86400000;
+      const today0 = new Date(); today0.setHours(0,0,0,0);
+      if (t >= today0.getTime()) return "今天";
+      if (t >= today0.getTime() - dayMs) return "昨天";
+      if (t >= now - 7 * dayMs) return "最近 7 天";
+      if (t >= now - 30 * dayMs) return "最近 30 天";
+      return "更早";
+    }
+
+    async function loadConversationList() {
+      try {
+        const resp = await fetch(API + "/conversations?limit=200");
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        renderConversationList(data.conversations || []);
+      } catch (e) {
+        console.warn("加载对话列表失败:", e);
+      }
+    }
+
+    function renderConversationList(convs) {
+      const listEl = document.getElementById("convList");
+      if (!convs.length) {
+        listEl.innerHTML = `<div class="conv-empty">暂无历史对话<br/>提一个问题开始吧</div>`;
+        return;
+      }
+      // 按时间分组
+      const groups = {};
+      const order = ["今天", "昨天", "最近 7 天", "最近 30 天", "更早"];
+      for (const c of convs) {
+        const b = _timeBucket(c.updated_at);
+        (groups[b] = groups[b] || []).push(c);
+      }
+      let html = "";
+      for (const k of order) {
+        if (!groups[k]) continue;
+        html += `<div class="conv-group-title">${k}</div>`;
+        for (const c of groups[k]) {
+          const isActive = c.session_id === sessionId;
+          html += `
+            <div class="conv-item ${isActive ? "active" : ""}" data-id="${c.session_id}"
+                 onclick="onConvItemClick(event, '${c.session_id}')"
+                 title="${escapeHtml(c.title || "")}\n${escapeHtml(c.preview || "")}">
+              <span class="conv-title">${escapeHtml(c.title || "新对话")}</span>
+              <button class="conv-del-btn" title="删除"
+                      onclick="event.stopPropagation(); askDeleteConfirm('${c.session_id}')">×</button>
+              <div class="conv-confirm">
+                <button class="conv-confirm-btn danger"
+                        onclick="event.stopPropagation(); doDelete('${c.session_id}')">确认删除</button>
+                <button class="conv-confirm-btn"
+                        onclick="event.stopPropagation(); cancelDeleteConfirm()">取消</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+      listEl.innerHTML = html;
+    }
+
+    async function loadConversation(sid) {
+      if (streaming) return;
+      try {
+        const resp = await fetch(API + "/conversations/" + sid);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        if (data.error) throw new Error(data.error);
+        sessionId = data.session_id;
+        if (data.module === "concept" || data.module === "case") {
+          currentModule = data.module;
+          document.querySelectorAll(".module-btn").forEach(b => b.classList.remove("active"));
+          const btn = document.querySelector(`[data-module="${data.module}"]`);
+          if (btn) btn.classList.add("active");
+        }
+        document.getElementById("sessionInfo").textContent = "Session: " + sid.slice(0, 8) + "…";
+        renderHistoryMessages(data.messages || []);
+        // 高亮当前条
+        document.querySelectorAll(".conv-item").forEach(el => {
+          el.classList.toggle("active", el.dataset.id === sid);
+        });
+        // 收起手机视图的侧栏（如有）
+        if (window.innerWidth < 720) toggleSidebar();
+      } catch (e) {
+        alert("加载会话失败：" + e.message);
+      }
+    }
+
+    function renderHistoryMessages(msgs) {
+      const chatArea = document.getElementById("chatArea");
+      chatArea.innerHTML = "";
+      for (const m of msgs) {
+        if (m.role === "user") {
+          appendUser(m.content);
+        } else if (m.role === "assistant") {
+          const assistantNode = createAssistantTurn();
+          const trace = m.trace || {};
+          const rounds = (trace.rounds || []).slice().sort((a, b) => (a.round || 0) - (b.round || 0));
+          const meta = {
+            status: "已完成",
+            decision: trace.decision || null,
+            rounds: rounds,
+            sources: m.sources || [],
+            completed: true,
+            // 历史轨迹默认折叠（用户可点开看）
+            traceOpen: false,
+            animatedKeys: new Set()
+          };
+          renderAssistantTurn(assistantNode, m.content || "", meta, true);
+        }
+      }
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    /* 点击 conv-item 时区分加载会话 vs 处于确认状态 */
+    function onConvItemClick(ev, sid) {
+      const item = document.querySelector(`.conv-item[data-id="${sid}"]`);
+      if (item && item.classList.contains("confirming")) {
+        // 处于确认状态：忽略点击主体（避免误触加载）
+        return;
+      }
+      loadConversation(sid);
+    }
+
+    /* 第一步：点 × 进入确认状态（同时取消其他正在确认的项） */
+    function askDeleteConfirm(sid) {
+      cancelDeleteConfirm();
+      const item = document.querySelector(`.conv-item[data-id="${sid}"]`);
+      if (item) item.classList.add("confirming");
+    }
+
+    function cancelDeleteConfirm() {
+      document.querySelectorAll(".conv-item.confirming").forEach(el => el.classList.remove("confirming"));
+    }
+
+    /* 第二步：确认删除 */
+    async function doDelete(sid) {
+      cancelDeleteConfirm();
+      try {
+        const resp = await fetch(API + "/conversations/" + sid, { method: "DELETE" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        if (sid === sessionId) resetChat();
+        await loadConversationList();
+      } catch (e) {
+        alert("删除失败：" + e.message);
+      }
+    }
+
+    /* 点击侧栏其他位置关闭未完成的确认 */
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".conv-item")) cancelDeleteConfirm();
+    });
+
+    /* 初始化 */
+    (function initSidebar() {
+      try {
+        if (localStorage.getItem("scbook_sidebar_collapsed") === "1") {
+          document.getElementById("sidebar").classList.add("collapsed");
+          document.body.classList.add("sidebar-collapsed");
+        }
+      } catch(e){}
+      loadConversationList();
+    })();
+
+    function autoResize(el) {
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 150) + "px";
+    }
+
+    function handleKey(event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+      }
+    }
+
+    /* ── 追加用户消息 ── */
+    function appendUser(text) {
+      clearWelcomeIfNeeded();
+      const node = document.createElement("div");
+      node.className = "msg user";
+      node.innerHTML = `
+        <div class="bubble"><div class="markdown">${escapeHtml(text)}</div></div>
+      `;
+      document.getElementById("chatArea").appendChild(node);
+      scrollBottom();
+    }
+
+    /* ── 创建 AI 回复框架 ── */
+    function createAssistantTurn() {
+      clearWelcomeIfNeeded();
+      const node = document.createElement("div");
+      node.className = "msg assistant thinking";
+      node.innerHTML = `
+        <div class="bubble">
+          <div class="assistant-shell">
+            <div class="trace-mount"></div>
+            <div class="answer-stream markdown"></div>
+            <div class="sources-mount"></div>
+          </div>
+        </div>
+      `;
+      document.getElementById("chatArea").appendChild(node);
+      scrollBottom();
+      return node;
+    }
+
+    /* ── 轮次管理 ── */
+    function getOrCreateRound(meta, roundNo) {
+      let round = meta.rounds.find(r => r.round === roundNo);
+      if (!round) {
+        round = { round: roundNo, queries: [], results: [], assessment: {} };
+        meta.rounds.push(round);
+        meta.rounds.sort((a, b) => a.round - b.round);
+      }
+      return round;
+    }
+
+    function nextActionLabel(action) {
+      return { answer: "可以回答", refine_search: "继续搜索", ask_user: "转为追问" }[action] || "进行中";
+    }
+
+    /* ── 渲染搜索轨迹 ── */
+    function renderTrace(meta) {
+      if (!meta.decision && !meta.rounds.length) return "";
+
+      const hopCount  = meta.rounds.length;
+      const done      = meta.completed;
+
+      const summaryLabel = done
+        ? `决策与搜索轨迹${hopCount ? " · " + hopCount + " 轮搜索" : ""}`
+        : (meta.status || "搜索中...");
+
+      const icon = done
+        ? `<i class="trace-summary-icon">✦</i>`
+        : `<i class="trace-summary-icon trace-icon-streaming">◌</i>`;
+
+      const decisionBlock = meta.decision ? (() => {
+        const _act = meta.decision.action;
+        const _label = _act === "ask_user" ? "先追问"
+                     : _act === "answer_directly" ? "直接回答（未检索）"
+                     : "直接搜索";
+        const _cls = _act === "ask_user" ? "warn"
+                   : _act === "answer_directly" ? "" // 中性灰色
+                   : "good";
+        return `
+        <div class="trace-card">
+          <div class="trace-title">决策</div>
+          <div class="pill-row">
+            <span class="pill ${_cls}">${_label}</span>
+          </div>
+          ${meta.decision.decision_summary ? `<div class="trace-text">${escapeHtml(meta.decision.decision_summary)}</div>` : ""}
+          ${meta.decision.reason       ? `<div class="trace-meta">原因：${escapeHtml(meta.decision.reason)}</div>` : ""}
+          ${meta.decision.search_goal  ? `<div class="trace-meta">目标：${escapeHtml(meta.decision.search_goal)}</div>` : ""}
+          ${meta.decision.question_to_user ? `<div class="trace-meta">追问：${escapeHtml(meta.decision.question_to_user)}</div>` : ""}
+        </div>
+      `;
+      })() : "";
+
+      const roundsBlock = meta.rounds.map(round => `
+        <div class="round-card" data-key="round-card-${round.round}">
+          <div class="round-head">
+            <div class="round-title">第 ${round.round} 轮搜索</div>
+            <div class="trace-meta">${escapeHtml(round.search_prompt || "正在生成搜索计划...")}</div>
+          </div>
+          <div class="round-body">
+            <div class="pill-row">
+              ${round.elapsed_ms != null ? `<span class="pill">耗时 ${escapeHtml(String(round.elapsed_ms))} ms</span>` : ""}
+              <span class="pill">${escapeHtml(String(round.result_count || 0))} 条结果</span>
+              ${round.assessment && round.assessment.next_action ? `
+                <span class="pill ${round.assessment.next_action === "ask_user" ? "warn" : "good"}">
+                  ${escapeHtml(nextActionLabel(round.assessment.next_action))}
+                </span>
+              ` : `<span class="pill">评估中</span>`}
+            </div>
+
+            ${(round.queries || []).length ? `
+              <details class="fold" open data-key="round-${round.round}-queries">
+                <summary>本轮搜索提示词</summary>
+                <div class="fold-body">
+                  <div class="query-list">
+                    ${(round.queries || []).map(item => `
+                      <div class="query-card">
+                        <div class="query-title">${escapeHtml(item.query || "")}</div>
+                        ${item.intent    ? `<div class="query-meta">意图：${escapeHtml(item.intent)}</div>` : ""}
+                        ${(item.keywords || []).length ? `<div class="query-meta">关键词：${item.keywords.map(escapeHtml).join(" / ")}</div>` : ""}
+                        ${item.elapsed_ms      != null ? `<div class="query-meta">检索耗时：${escapeHtml(String(item.elapsed_ms))} ms</div>` : ""}
+                        ${item.candidate_count != null ? `<div class="query-meta">召回数量：${escapeHtml(String(item.candidate_count))}</div>` : ""}
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              </details>
+            ` : ""}
+
+            ${round.notes ? `
+              <details class="fold">
+                <summary>本轮摘要</summary>
+                <div class="fold-body">
+                  <div class="trace-text">${escapeHtml(round.notes)}</div>
+                </div>
+              </details>
+            ` : ""}
+
+            ${(round.results || []).length ? `
+              <details class="fold">
+                <summary>命中的原文与元数据</summary>
+                <div class="fold-body">
+                  <div class="result-list">
+                    ${(round.results || []).map(result => {
+                      const metaBits = [
+                        result.kb_id,
+                        result.doc_title || result.source,
+                        result.doc_number,
+                        result.issue_date,
+                        result.chapter,
+                        result.article,
+                        result.sheet  ? `sheet=${result.sheet}`     : "",
+                        result.row   != null ? `row=${result.row}`    : "",
+                        result.chunk_id != null ? `chunk=${result.chunk_id}` : ""
+                      ].filter(Boolean);
+                      return `
+                        <div class="result-card">
+                          <div class="result-title">${escapeHtml(result.doc_title || result.source || result.file_path || "命中文档")}</div>
+                          <div class="result-meta">${metaBits.map(escapeHtml).join(" · ")}</div>
+                          ${(result.matched_queries || []).length ? `<div class="result-meta">命中查询：${result.matched_queries.map(escapeHtml).join(" / ")}</div>` : ""}
+                          ${result.file_path ? `<div class="result-meta">路径：${escapeHtml(result.file_path)}</div>` : ""}
+                          <div class="result-snippet">${escapeHtml(result.snippet || result.content || "")}</div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              </details>
+            ` : ""}
+
+            ${round.assessment && (round.assessment.reason || round.assessment.refine_focus) ? `
+              <div class="trace-card">
+                <div class="trace-title">轮次判断</div>
+                ${round.assessment.reason       ? `<div class="trace-text">${escapeHtml(round.assessment.reason)}</div>` : ""}
+                ${round.assessment.refine_focus ? `<div class="trace-meta">下一轮焦点：${escapeHtml(round.assessment.refine_focus)}</div>` : ""}
+                ${round.assessment.question_to_user ? `<div class="trace-meta">需要追问：${escapeHtml(round.assessment.question_to_user)}</div>` : ""}
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <details class="trace-details" data-key="trace-outer"${meta.traceOpen ? " open" : ""}>
+          <summary class="trace-summary">
+            ${icon}
+            <span class="trace-summary-label">${escapeHtml(summaryLabel)}</span>
+            <span class="trace-summary-chevron">›</span>
+          </summary>
+          <div class="trace-body">
+            ${decisionBlock}
+            ${roundsBlock}
+          </div>
+        </details>
+      `;
+    }
+
+    /* ── 渲染来源 ── */
+    function renderSources(sources) {
+      if (!sources || !sources.length) return "";
+      return `
+        <div class="sources-panel">
+          <div class="sources-head">
+            <span>参考来源</span>
+            <span>${sources.length} 条</span>
+          </div>
+          <div class="source-list">
+            ${sources.map(s => `<div class="source-item">${escapeHtml(s)}</div>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ── 动画辅助：元素 fadeUp 入场 ── */
+    function _fadeIn(el, meta, key) {
+      if (meta.animatedKeys.has(key)) return;
+      meta.animatedKeys.add(key);
+      el.style.cssText = 'opacity:0;transform:translateY(6px)';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        el.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        el.style.opacity    = '1';
+        el.style.transform  = 'translateY(0)';
+        el.addEventListener('transitionend', function h(ev) {
+          if (ev.propertyName !== 'opacity') return;
+          el.removeEventListener('transitionend', h);
+          el.style.cssText = '';
+        });
+      }));
+    }
+
+    /* ── 动画辅助：外层面板 opacity 淡入（不用 translateY 避免被 overflow:hidden 裁剪） ── */
+    function _fadePanel(det, meta, key) {
+      if (meta.animatedKeys.has(key)) return;
+      meta.animatedKeys.add(key);
+      det.style.opacity    = '0';
+      det.style.transition = '';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        det.style.transition = 'opacity 0.35s ease';
+        det.style.opacity    = '1';
+        det.addEventListener('transitionend', function h() {
+          det.removeEventListener('transitionend', h);
+          det.style.cssText = '';
+        }, { once: true });
+      }));
+    }
+
+    /* ── 动画辅助：details 平滑收起（程序触发） ── */
+    function _closeDetailsSmooth(det) {
+      if (!det.open || det.dataset.closing) return;
+      det.dataset.closing = '1';
+      const content = Array.from(det.children).find(c => c.tagName !== 'SUMMARY');
+      if (!content) { det.removeAttribute('open'); delete det.dataset.closing; return; }
+      const sh = content.scrollHeight;
+      content.style.cssText = `overflow:hidden;max-height:${sh}px;opacity:1`;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        content.style.transition = 'max-height 0.38s cubic-bezier(0.4,0,0.2,1), opacity 0.28s ease';
+        content.style.maxHeight  = '0';
+        content.style.opacity    = '0';
+        content.addEventListener('transitionend', function h(ev) {
+          if (ev.propertyName !== 'max-height') return;
+          content.removeEventListener('transitionend', h);
+          det.removeAttribute('open');
+          delete det.dataset.closing;
+          content.style.cssText = '';
+        });
+      }));
+    }
+
+    /* ── 增量更新搜索轨迹 DOM（豆包风格扁平布局，不重建 innerHTML） ── */
+    function updateTraceDOM(container, meta) {
+      if (!meta.decision && !meta.rounds.length) return;
+
+      // 1. 确保外层 details 存在
+      let det = container.querySelector('.trace-details');
+      if (!det) {
+        det = document.createElement('details');
+        det.className = 'trace-details';
+        det.dataset.key = 'trace-outer';
+        if (meta.traceOpen) det.setAttribute('open', '');
+        det.innerHTML = `
+          <summary class="trace-summary">
+            <i class="trace-summary-icon trace-icon-streaming">◌</i>
+            <span class="trace-summary-label"></span>
+            <span class="trace-summary-chevron">›</span>
+          </summary>
+          <div class="trace-body"></div>
+        `;
+        container.appendChild(det);
+        _fadePanel(det, meta, 'trace-outer');
+      }
+
+      // 2. 更新 summary
+      const iconEl  = det.querySelector('.trace-summary-icon');
+      const labelEl = det.querySelector('.trace-summary-label');
+      const done = meta.completed;
+      iconEl.textContent = done ? '✦' : '◌';
+      iconEl.className   = 'trace-summary-icon' + (done ? '' : ' trace-icon-streaming');
+      const hopCount = meta.rounds.length;
+      labelEl.textContent = done
+        ? `决策与搜索轨迹${hopCount ? ' · ' + hopCount + ' 轮搜索' : ''}`
+        : (meta.status || '搜索中...');
+
+      // 3. 收起轨迹（答案开始时）
+      if (!meta.traceOpen && det.open) _closeDetailsSmooth(det);
+
+      const body = det.querySelector('.trace-body');
+
+      // 4. 决策块（只追加一次）
+      if (meta.decision && !body.querySelector('[data-key="decision"]')) {
+        const d  = meta.decision;
+        const el = document.createElement('p');
+        el.className   = 'trace-line trace-decision';
+        el.dataset.key = 'decision';
+        const tag  = d.action === 'ask_user' ? '先追问'
+                   : d.action === 'answer_directly' ? '直接回答（未检索）'
+                   : '直接搜索';
+        const goal = d.search_goal ? ` — ${d.search_goal}` : '';
+        el.textContent = tag + goal;
+        if (d.decision_summary || d.reason) {
+          const sub = document.createElement('span');
+          sub.className   = 'trace-sub';
+          sub.textContent = d.decision_summary || d.reason;
+          el.appendChild(sub);
+        }
+        body.appendChild(el);
+        _fadeIn(el, meta, 'decision');
+      }
+
+      // 5. 每一轮
+      for (const round of meta.rounds) {
+        const rKey = `round-card-${round.round}`;
+        let roundEl = body.querySelector(`[data-key="${rKey}"]`);
+
+        // 5a. 创建轮次块（首次出现时追加）
+        if (!roundEl) {
+          roundEl = document.createElement('div');
+          roundEl.className  = 'trace-round-item';
+          roundEl.dataset.key = rKey;
+          roundEl.innerHTML = `
+            <div class="trace-search-line">
+              <span class="tsi-icon">🔍</span>
+              <span class="tsi-text"></span>
+            </div>
+            <div class="trace-query-pills pill-row"></div>
+          `;
+          body.appendChild(roundEl);
+          _fadeIn(roundEl, meta, rKey);
+        }
+
+        // 5b. 更新搜索行文字（in-place，不重建）
+        const qc  = (round.queries || []).length;
+        const rc  = round.result_count || 0;
+        const ms  = round.elapsed_ms != null ? ` · ${round.elapsed_ms} ms` : '';
+        const tsi = roundEl.querySelector('.tsi-text');
+        if (qc > 0) {
+          tsi.innerHTML = rc
+            ? `搜索 <strong>${qc}</strong> 个关键词，参考 <strong>${rc}</strong> 篇资料${ms}`
+            : `搜索 <strong>${qc}</strong> 个关键词${ms}`;
+        } else {
+          tsi.textContent = `第 ${round.round} 轮搜索进行中...`;
+        }
+
+        // 5c. 更新 query pills（数量有变化才重建）
+        const pillRow = roundEl.querySelector('.trace-query-pills');
+        const queries = round.queries || [];
+        if (pillRow.children.length !== queries.length) {
+          pillRow.innerHTML = queries.map(q =>
+            `<span class="pill">${escapeHtml(q.query || '')}</span>`
+          ).join('');
+        }
+
+        // 5d. 命中文档折叠（results 到了才追加，默认收起）
+        const resKey = `round-${round.round}-results`;
+        if ((round.results || []).length && !roundEl.querySelector(`[data-key="${resKey}"]`)) {
+          const fold = document.createElement('details');
+          fold.className  = 'fold';
+          fold.dataset.key = resKey;
+          fold.innerHTML = `
+            <summary>查看命中文档 (${round.results.length})</summary>
+            <div class="fold-body">
+              <div class="result-list">
+                ${(round.results || []).map(r => {
+                  const mb = [r.kb_id, r.doc_title || r.source, r.doc_number, r.issue_date,
+                    r.chapter, r.article,
+                    r.sheet ? `sheet=${r.sheet}` : '',
+                    r.row != null ? `row=${r.row}` : '',
+                    r.chunk_id != null ? `chunk=${r.chunk_id}` : ''
+                  ].filter(Boolean);
+                  return `<div class="result-card">
+                    <div class="result-title">${escapeHtml(r.doc_title || r.source || r.file_path || '命中文档')}</div>
+                    <div class="result-meta">${mb.map(escapeHtml).join(' · ')}</div>
+                    ${(r.matched_queries||[]).length ? `<div class="result-meta">命中查询：${r.matched_queries.map(escapeHtml).join(' / ')}</div>` : ''}
+                    ${r.file_path ? `<div class="result-meta">路径：${escapeHtml(r.file_path)}</div>` : ''}
+                    <div class="result-snippet">${escapeHtml(r.snippet || r.content || '')}</div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+          roundEl.appendChild(fold);
+          _fadeIn(fold, meta, resKey);
+        }
+
+        // 5e. 本轮摘要折叠（notes 到了才追加，默认收起）
+        const notesKey = `round-${round.round}-notes`;
+        if (round.notes && !roundEl.querySelector(`[data-key="${notesKey}"]`)) {
+          const fold = document.createElement('details');
+          fold.className   = 'fold';
+          fold.dataset.key = notesKey;
+          fold.innerHTML = `
+            <summary>本轮摘要</summary>
+            <div class="fold-body"><div class="trace-text">${escapeHtml(round.notes)}</div></div>`;
+          roundEl.appendChild(fold);
+          _fadeIn(fold, meta, notesKey);
+        }
+      }
+
+      // 6. 评估推理文字（追加在所有轮次块后）
+      for (const round of meta.rounds) {
+        if (!round.assessment || !round.assessment.reason) continue;
+        const reasonKey = `round-${round.round}-reason`;
+        if (body.querySelector(`[data-key="${reasonKey}"]`)) continue;
+        const el = document.createElement('p');
+        el.className   = 'trace-line trace-reason';
+        el.dataset.key = reasonKey;
+        el.textContent = round.assessment.reason;
+        if (round.assessment.refine_focus) {
+          const sub = document.createElement('span');
+          sub.className   = 'trace-sub';
+          sub.textContent = `下一轮焦点：${round.assessment.refine_focus}`;
+          el.appendChild(sub);
+        }
+        body.appendChild(el);
+        _fadeIn(el, meta, reasonKey);
+      }
+
+      // 7. 完成标记
+      if (meta.completed && !body.querySelector('[data-key="done-line"]')) {
+        const el = document.createElement('div');
+        el.className   = 'trace-done-line';
+        el.dataset.key = 'done-line';
+        el.textContent = '✓ 已完成';
+        body.appendChild(el);
+        _fadeIn(el, meta, 'done-line');
+      }
+    }
+
+    /* ── 渲染 AI 回复（updateTrace=true 才更新轨迹） ── */
+    function renderAssistantTurn(node, textBuffer, meta, updateTrace = true) {
+      const answerEl  = node.querySelector(".answer-stream");
+      const traceEl   = node.querySelector(".trace-mount");
+      const sourcesEl = node.querySelector(".sources-mount");
+
+      if (textBuffer) {
+        answerEl.classList.add("markdown");
+        renderMarkdownWithMath(answerEl, textBuffer);
+        node.classList.remove("thinking");
+      } else {
+        answerEl.innerHTML = `
+          <div class="answer-placeholder">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span>${escapeHtml(meta.status || "正在分析与搜索...")}</span>
+          </div>`;
+      }
+
+      if (updateTrace) {
+        updateTraceDOM(traceEl, meta);
+      }
+      sourcesEl.innerHTML = renderSources(meta.sources);
+      scrollBottom();
+    }
+
+    /* ── 发送消息（主流程） ── */
+    async function sendMessage() {
+      const input   = document.getElementById("inputBox");
+      const message = input.value.trim();
+      if (!message || streaming) return;
+
+      input.value = "";
+      autoResize(input);
+      appendUser(message);
+
+      streaming = true;
+      document.getElementById("sendBtn").disabled = true;
+
+      const assistantNode = createAssistantTurn();
+      const meta = {
+        status: "正在决策与搜索...",
+        decision: null, rounds: [], sources: [],
+        completed: false, traceOpen: true,
+        animatedKeys: new Set()
+      };
+      let textBuffer = "";
+      renderAssistantTurn(assistantNode, textBuffer, meta);
+
+      try {
+        const payload = { message };
+        if (sessionId) payload.session_id = sessionId;
+        if (currentModule !== "auto") payload.module = currentModule;
+
+        const resp = await fetch(API + "/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+
+        const reader  = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer    = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop();
+
+          for (const line of lines) {
+            const raw = line.trim();
+            if (!raw) continue;
+            let ev = null;
+            try { ev = JSON.parse(raw); } catch { continue; }
+
+            switch (ev.type) {
+
+              case "session_id":
+                sessionId = ev.session_id;
+                document.getElementById("sessionInfo").textContent =
+                  "Session: " + ev.session_id.slice(0, 8) + "…";
+                break;
+
+              case "status":
+                meta.status = ev.content || "处理中";
+                break;
+
+              case "decision":
+                meta.decision = ev.data || null;
+                meta.status   = "已完成决策，开始搜索";
+                break;
+
+              case "search_plan": {
+                const round = getOrCreateRound(meta, ev.data.round);
+                Object.assign(round, ev.data || {});
+                meta.status = `第 ${ev.data.round} 轮搜索进行中`;
+                break;
+              }
+
+              case "search_results": {
+                const round = getOrCreateRound(meta, ev.data.round);
+                Object.assign(round, ev.data || {});
+                meta.status = `第 ${ev.data.round} 轮已返回 ${ev.data.result_count || 0} 条结果`;
+                break;
+              }
+
+              case "search_assessment": {
+                const round = getOrCreateRound(meta, ev.data.round);
+                round.assessment = ev.data.assessment || {};
+                meta.status = `第 ${ev.data.round} 轮已完成评估`;
+                break;
+              }
+
+              case "sources":
+                meta.sources = ev.sources || [];
+                break;
+
+              case "text":
+                textBuffer  = ev.content || "";
+                meta.status = "正在生成回答";
+                // 不再自动折叠搜索轨迹——让用户始终能看到决策/搜索路径
+                // 如想折叠，点击轨迹标题即可
+                break;
+
+              case "token":
+                textBuffer += ev.content || "";
+                // 快速路径：流式期间也尝试渲染公式
+                // 半截的 $$ 不会被 regex 匹配（要求成对），所以只渲染已闭合的公式
+                {
+                  const el = assistantNode.querySelector(".answer-stream");
+                  el.classList.add("markdown");
+                  renderMarkdownWithMath(el, textBuffer);
+                  assistantNode.classList.remove("thinking");
+                  scrollBottom();
+                }
+                continue;
+
+              case "error":
+                textBuffer  = `请求失败：${ev.content || "未知错误"}`;
+                meta.status = "请求失败";
+                break;
+
+              case "done":
+                meta.completed = true;
+                meta.traceOpen = false;
+                meta.status    = "已完成";
+                break;
+            }
+
+            renderAssistantTurn(assistantNode, textBuffer, meta);
+          }
+        }
+      } catch (err) {
+        meta.completed = true;
+        meta.status    = "请求失败";
+        textBuffer     = `请求失败：${err.message}`;
+        renderAssistantTurn(assistantNode, textBuffer, meta);
+      } finally {
+        streaming = false;
+        document.getElementById("sendBtn").disabled = false;
+        scrollBottom();
+        // 刷新 sidebar：新对话/已有对话标题/时间会更新
+        loadConversationList();
+      }
+    }
+
+    function scrollBottom() {
+      const el = document.getElementById("chatArea");
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ============================================================
+       题库练习
+    ============================================================ */
+    const quizState = {
+      mode: "chapter",       // chapter | instruction
+      qtype: "mcq",          // mcq | short
+      count: 1,              // 1..5
+      difficulty: "medium",  // easy | medium | hard
+      chapters: [],          // [{chapter, count}]
+      selected: new Set(),   // 已勾选的 chapter 名
+      chaptersLoaded: false,
+      busy: false,
+    };
+
+    const _DIFFICULTY_HINTS = {
+      easy:   "单点知识考察：题目基于单段原文中的明确事实/定义/数字。",
+      medium: "综合题：把同章/相关节的 2-3 段原文事实关联起来作答。",
+      hard:   "统筹题：跨主题、跨小节融合多段原文，考察全局逻辑。",
+    };
+
+    function setQuizMode(mode) {
+      quizState.mode = mode;
+      document.querySelectorAll("#quizModeSeg button").forEach(b =>
+        b.classList.toggle("active", b.dataset.mode === mode)
+      );
+      document.getElementById("quizChapterRow").style.display     = (mode === "chapter")     ? "" : "none";
+      document.getElementById("quizInstructionRow").style.display = (mode === "instruction") ? "" : "none";
+    }
+
+    function setQuizType(qtype) {
+      quizState.qtype = qtype;
+      document.querySelectorAll("#quizTypeSeg button").forEach(b =>
+        b.classList.toggle("active", b.dataset.qtype === qtype)
+      );
+    }
+
+    function setQuizCount(n) {
+      quizState.count = n;
+      document.querySelectorAll("#quizCountSeg button").forEach(b =>
+        b.classList.toggle("active", Number(b.dataset.count) === n)
+      );
+    }
+
+    function setQuizDifficulty(diff) {
+      quizState.difficulty = diff;
+      document.querySelectorAll("#quizDifficultySeg button").forEach(b =>
+        b.classList.toggle("active", b.dataset.diff === diff)
+      );
+      const hintEl = document.getElementById("quizDifficultyHint");
+      if (hintEl) hintEl.textContent = _DIFFICULTY_HINTS[diff] || "";
+    }
+
+    async function ensureChaptersLoaded() {
+      if (quizState.chaptersLoaded) return;
+      try {
+        const resp = await fetch(API + "/quiz/chapters");
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        quizState.chapters = data.chapters || [];
+        quizState.chaptersLoaded = true;
+        renderChapterList();
+      } catch (e) {
+        document.getElementById("quizChapterTriggerText").textContent = "章节加载失败：" + e.message;
+      }
+    }
+
+    function renderChapterList() {
+      const list = document.getElementById("quizChapterList");
+      if (!quizState.chapters.length) {
+        list.innerHTML = `<div class="ms-item" style="color:var(--text-3);">暂无章节</div>`;
+      } else {
+        list.innerHTML = quizState.chapters.map(c => {
+          const checked = quizState.selected.has(c.chapter) ? "checked" : "";
+          return `
+            <label class="ms-item">
+              <input type="checkbox" ${checked} onchange="toggleChapter('${encodeURIComponent(c.chapter)}', this.checked)">
+              <span>${escapeHtml(c.chapter)}</span>
+              <span class="ms-item-count">${c.count} 段</span>
+            </label>
+          `;
+        }).join("");
+      }
+      updateChapterTriggerText();
+    }
+
+    function updateChapterTriggerText() {
+      const el = document.getElementById("quizChapterTriggerText");
+      const n = quizState.selected.size;
+      if (!quizState.chapters.length) {
+        el.textContent = "暂无章节";
+        el.classList.add("is-empty");
+        return;
+      }
+      if (n === 0) {
+        el.textContent = "请选择章节（可多选）";
+        el.classList.add("is-empty");
+      } else if (n === quizState.chapters.length) {
+        el.textContent = `全部 ${n} 个章节`;
+        el.classList.remove("is-empty");
+      } else if (n <= 2) {
+        el.textContent = Array.from(quizState.selected).join("、");
+        el.classList.remove("is-empty");
+      } else {
+        el.textContent = `已选 ${n} 个章节`;
+        el.classList.remove("is-empty");
+      }
+    }
+
+    function toggleChapter(encodedName, checked) {
+      const name = decodeURIComponent(encodedName);
+      if (checked) quizState.selected.add(name);
+      else         quizState.selected.delete(name);
+      updateChapterTriggerText();
+    }
+
+    function quizChapterSelectAll(all) {
+      if (all) quizState.chapters.forEach(c => quizState.selected.add(c.chapter));
+      else     quizState.selected.clear();
+      renderChapterList();
+    }
+
+    function quizChapterInvert() {
+      const next = new Set();
+      for (const c of quizState.chapters) {
+        if (!quizState.selected.has(c.chapter)) next.add(c.chapter);
+      }
+      quizState.selected = next;
+      renderChapterList();
+    }
+
+    function toggleChapterDropdown(ev) {
+      ev.stopPropagation();
+      const wrap = document.getElementById("quizChapterMs");
+      wrap.classList.toggle("is-open");
+      const trigger = wrap.querySelector(".ms-trigger");
+      trigger.classList.toggle("is-open", wrap.classList.contains("is-open"));
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("quizChapterMs");
+      if (!wrap) return;
+      if (!wrap.contains(e.target) && wrap.classList.contains("is-open")) {
+        wrap.classList.remove("is-open");
+        wrap.querySelector(".ms-trigger").classList.remove("is-open");
+      }
+    });
+
+    /* ── 出题主流程 ── */
+    async function generateQuiz() {
+      if (quizState.busy) return;
+      const stream = document.getElementById("quizStream");
+
+      // 校验
+      if (quizState.mode === "chapter" && quizState.selected.size === 0) {
+        stream.innerHTML = `<div class="quiz-error">请至少选择一个章节，或切换到"按指令出题"模式。</div>`;
+        return;
+      }
+      let instruction = "";
+      if (quizState.mode === "instruction") {
+        instruction = (document.getElementById("quizInstruction").value || "").trim();
+        if (!instruction) {
+          stream.innerHTML = `<div class="quiz-error">请输入出题指令。</div>`;
+          return;
+        }
+      }
+
+      const payload = {
+        mode: quizState.mode,
+        qtype: quizState.qtype,
+        count: quizState.count,
+        difficulty: quizState.difficulty,
+      };
+      if (quizState.mode === "chapter") payload.chapters = Array.from(quizState.selected);
+      else                              payload.instruction = instruction;
+
+      quizState.busy = true;
+      const goBtn = document.getElementById("quizGoBtn");
+      goBtn.disabled = true;
+      goBtn.textContent = "出题中…";
+      stream.innerHTML = `<div class="quiz-status" id="quizStatus">正在准备出题…</div>`;
+
+      try {
+        const resp = await fetch(API + "/quiz/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+
+        let quizId = null;
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop();
+          for (const line of lines) {
+            const raw = line.trim();
+            if (!raw) continue;
+            let ev = null;
+            try { ev = JSON.parse(raw); } catch { continue; }
+            if (ev.type === "quiz_id")   quizId = ev.quiz_id;
+            else if (ev.type === "status")    setQuizStatus(ev.content);
+            else if (ev.type === "chunks")    renderQuizChunksHint(ev.chunks);
+            else if (ev.type === "questions") renderQuizQuestions(ev.quiz_id || quizId, ev.questions, ev.elapsed_ms);
+            else if (ev.type === "error")     showQuizError(ev.content);
+            else if (ev.type === "done")      removeQuizStatus();
+          }
+        }
+      } catch (err) {
+        showQuizError(err.message);
+      } finally {
+        quizState.busy = false;
+        goBtn.disabled = false;
+        goBtn.textContent = "开始出题";
+      }
+    }
+
+    function setQuizStatus(text) {
+      const el = document.getElementById("quizStatus");
+      if (el) el.textContent = text || "";
+    }
+    function removeQuizStatus() {
+      const el = document.getElementById("quizStatus");
+      if (el) el.remove();
+    }
+    function showQuizError(msg) {
+      removeQuizStatus();
+      const stream = document.getElementById("quizStream");
+      const div = document.createElement("div");
+      div.className = "quiz-error";
+      div.textContent = msg || "出题失败";
+      stream.appendChild(div);
+    }
+
+    function renderQuizChunksHint(chunks) {
+      const stream = document.getElementById("quizStream");
+      // 已有 hint 就不重复
+      if (stream.querySelector(".quiz-chunks-hint")) return;
+      const det = document.createElement("details");
+      det.className = "fold quiz-chunks-hint";
+      det.innerHTML = `
+        <summary>查看本次出题素材（${chunks.length} 段原文）</summary>
+        <div class="fold-body">
+          <div class="ref-list">
+            ${chunks.map((c, i) => `
+              <div class="ref-card">
+                <div class="ref-meta">
+                  ${c.chapter ? `<span class="ref-badge kb">${escapeHtml(c.chapter)}</span>` : ""}
+                  ${c.article ? `<span class="ref-badge">${escapeHtml(c.article)}</span>` : ""}
+                  ${c.item    ? `<span class="ref-badge">${escapeHtml(c.item)}</span>` : ""}
+                  ${c.source_type ? `<span class="ref-badge">${escapeHtml(sourceTypeLabel(c.source_type))}</span>` : ""}
+                </div>
+                <div class="ref-content markdown" data-ref-idx="${i}"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      stream.appendChild(det);
+      // 用 markdown + KaTeX 渲染原文片段（书里有标题/列表/blockquote/$$公式$$）
+      det.querySelectorAll(".ref-content[data-ref-idx]").forEach(el => {
+        const idx = parseInt(el.dataset.refIdx, 10);
+        const c = chunks[idx];
+        renderMarkdownWithMath(el, (c && c.preview) || "");
+      });
+    }
+
+    function sourceTypeLabel(t) {
+      return ({
+        ocr_original: "原文",
+        explained:    "通俗讲解",
+        study_guide:  "学习指南",
+        mindmap:      "思维导图",
+      })[t] || t || "";
+    }
+
+    function renderQuizQuestions(quizId, questions, elapsedMs) {
+      removeQuizStatus();
+      const stream = document.getElementById("quizStream");
+      const wrap = document.createElement("div");
+      wrap.className = "quiz-questions";
+      wrap.style.display = "flex";
+      wrap.style.flexDirection = "column";
+      wrap.style.gap = "16px";
+
+      const hint = document.createElement("div");
+      hint.style.cssText = "font-size:12px;color:var(--text-3);padding:0 4px;";
+      hint.textContent = `共 ${questions.length} 道题${elapsedMs ? `（生成耗时 ${elapsedMs} ms）` : ""}。逐题作答后会给出对错/评分与原文出处。`;
+      wrap.appendChild(hint);
+
+      questions.forEach((q, idx) => {
+        wrap.appendChild(buildQuestionCard(quizId, idx + 1, q));
+      });
+      stream.appendChild(wrap);
+    }
+
+    function buildQuestionCard(quizId, num, q) {
+      const card = document.createElement("div");
+      card.className = "question-card";
+      card.dataset.quizId = quizId;
+      card.dataset.qid    = q.id;
+      card.dataset.qtype  = q.type;
+      const tagText = q.type === "mcq" ? "选择题" : "简答题";
+
+      let inputBlock = "";
+      if (q.type === "mcq") {
+        inputBlock = `
+          <div class="qc-options">
+            ${(q.options || []).map((opt, i) => {
+              const letter = String.fromCharCode(65 + i);
+              return `
+                <label class="qc-option" data-letter="${letter}">
+                  <input type="radio" name="opt-${quizId}-${q.id}" value="${escapeHtml(opt)}" data-letter="${letter}">
+                  <span><strong style="margin-right:8px;color:var(--text-2);">${letter}.</strong>${escapeHtml(opt)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        inputBlock = `
+          <textarea class="qc-textarea" placeholder="请输入你的答案，要点齐全更高分..." style="min-height:88px;"></textarea>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="qc-head">
+          <div class="qc-num">${num}</div>
+          <div class="qc-tag">${tagText}</div>
+        </div>
+        <div class="qc-question markdown"></div>
+        ${inputBlock}
+        <div class="qc-actions">
+          <button class="qc-submit" onclick="submitQuizAnswer(this)">提交答案</button>
+          <span class="qc-helper" style="font-size:12px;color:var(--text-3);"></span>
+        </div>
+      `;
+
+      // 题面用 markdown + KaTeX 渲染（支持公式）
+      const qBox = card.querySelector(".qc-question");
+      renderMarkdownWithMath(qBox, q.question || "");
+
+      // mcq 选项点击行为：让整个 label 选中 radio + 高亮
+      if (q.type === "mcq") {
+        card.querySelectorAll(".qc-option input[type=radio]").forEach(r => {
+          r.addEventListener("change", () => {
+            card.querySelectorAll(".qc-option").forEach(l => l.classList.remove("selected"));
+            if (r.checked) r.closest(".qc-option").classList.add("selected");
+          });
+        });
+      }
+
+      return card;
+    }
+
+    async function submitQuizAnswer(btn) {
+      const card = btn.closest(".question-card");
+      if (!card || card.dataset.locked === "1") return;
+
+      const quizId = card.dataset.quizId;
+      const qid    = card.dataset.qid;
+      const qtype  = card.dataset.qtype;
+
+      let userAnswer = "";
+      if (qtype === "mcq") {
+        const radio = card.querySelector("input[type=radio]:checked");
+        if (!radio) {
+          flashHelper(card, "请选择一个选项");
+          return;
+        }
+        userAnswer = `${radio.dataset.letter}. ${radio.value}`;
+      } else {
+        const ta = card.querySelector("textarea");
+        userAnswer = (ta.value || "").trim();
+        if (!userAnswer) {
+          flashHelper(card, "请填写答案");
+          return;
+        }
+      }
+
+      btn.disabled = true;
+      btn.textContent = "判分中…";
+      flashHelper(card, "");
+
+      try {
+        const resp = await fetch(API + "/quiz/answer", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ quiz_id: quizId, question_id: qid, user_answer: userAnswer }),
+        });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+
+        let gradeMd = "";
+        let refs = [];
+        let answerKey = null;
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop();
+          for (const line of lines) {
+            const raw = line.trim();
+            if (!raw) continue;
+            let ev = null;
+            try { ev = JSON.parse(raw); } catch { continue; }
+            if (ev.type === "grade_md")    gradeMd = ev.content || "";
+            else if (ev.type === "refs")        refs = ev.refs || [];
+            else if (ev.type === "answer_key")  answerKey = { answer: ev.answer, key_points: ev.key_points };
+            else if (ev.type === "error")       throw new Error(ev.content || "判分失败");
+          }
+        }
+
+        renderGradeCard(card, gradeMd, refs, answerKey);
+        // 锁定题目，禁止再次答题
+        card.dataset.locked = "1";
+        card.querySelectorAll("input").forEach(i => i.disabled = true);
+        card.querySelectorAll("textarea").forEach(t => t.disabled = true);
+        card.querySelectorAll(".qc-option").forEach(l => l.classList.add("locked"));
+        btn.style.display = "none";
+      } catch (err) {
+        flashHelper(card, "判分失败：" + err.message, true);
+        btn.disabled = false;
+        btn.textContent = "提交答案";
+      }
+    }
+
+    function flashHelper(card, text, isError) {
+      const helper = card.querySelector(".qc-helper");
+      if (!helper) return;
+      helper.textContent = text || "";
+      helper.style.color = isError ? "#7a1f1f" : "var(--text-3)";
+    }
+
+    function renderGradeCard(card, gradeMd, refs, answerKey) {
+      const grade = document.createElement("div");
+      grade.className = "grade-card";
+      // 简单识别对错：md 里包含 "✅" 或 "正确" 视为对；包含 "❌" 或 "错误" 视为错
+      const lower = (gradeMd || "").trim();
+      if (/✅|正确(?!选项)|判定[：: ]*正确/.test(lower)) grade.classList.add("is-correct");
+      else if (/❌|错误|判定[：: ]*错误/.test(lower))     grade.classList.add("is-wrong");
+
+      const mdEl = document.createElement("div");
+      mdEl.className = "markdown";
+      renderMarkdownWithMath(mdEl, gradeMd || "(无判分内容)");
+      grade.appendChild(mdEl);
+
+      // 标准答案 / 关键要点
+      if (answerKey && (answerKey.answer || (answerKey.key_points || []).length)) {
+        const keyDiv = document.createElement("div");
+        keyDiv.className = "qc-answer-key";
+        const pieces = [];
+        if (answerKey.answer) pieces.push(`<div><strong>标准答案：</strong>${escapeHtml(answerKey.answer)}</div>`);
+        if ((answerKey.key_points || []).length) {
+          pieces.push(`<div style="margin-top:6px;"><strong>关键要点：</strong>${
+            answerKey.key_points.map(escapeHtml).join("；")
+          }</div>`);
+        }
+        keyDiv.innerHTML = pieces.join("");
+        grade.appendChild(keyDiv);
+      }
+
+      // 原文出处
+      if (refs && refs.length) {
+        const refTitle = document.createElement("h2");
+        refTitle.style.cssText = "margin:14px 0 6px;font-size:14px;font-weight:600;color:var(--text);";
+        refTitle.textContent = `原文出处（${refs.length} 段）`;
+        grade.appendChild(refTitle);
+
+        const list = document.createElement("div");
+        list.className = "ref-list";
+        list.innerHTML = refs.map((r, i) => `
+          <div class="ref-card">
+            <div class="ref-meta">
+              ${r.kb_id     ? `<span class="ref-badge kb">${escapeHtml(r.kb_id === "kb_raw" ? "原书" : "讲解/导图")}</span>` : ""}
+              ${r.chapter   ? `<span class="ref-badge">${escapeHtml(r.chapter)}</span>` : ""}
+              ${r.article   ? `<span class="ref-badge">${escapeHtml(r.article)}</span>` : ""}
+              ${r.item      ? `<span class="ref-badge">${escapeHtml(r.item)}</span>` : ""}
+              ${r.source_type ? `<span class="ref-badge">${escapeHtml(sourceTypeLabel(r.source_type))}</span>` : ""}
+            </div>
+            <div class="ref-content markdown" data-ref-idx="${i}"></div>
+          </div>
+        `).join("");
+        grade.appendChild(list);
+        // 用 markdown + KaTeX 渲染（书里有标题/列表/blockquote/$$公式$$）
+        list.querySelectorAll(".ref-content[data-ref-idx]").forEach(el => {
+          const idx = parseInt(el.dataset.refIdx, 10);
+          const r = refs[idx];
+          renderMarkdownWithMath(el, (r && r.content) || "");
+        });
+      }
+
+      card.appendChild(grade);
+    }
+
+    /* ── 初始化 ── */
+    async function init() {
+      try {
+        const resp = await fetch(API + "/health");
+        if (!resp.ok) throw new Error();
+        setStatus("服务已连接", "good");
+      } catch {
+        setStatus("连接失败", "bad");
+      }
+      renderWelcome();
+    }
+
+    init();
+  </script>
+</body>
+</html>

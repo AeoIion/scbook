@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "name": "scbook 题库练习评测集 v1",
+    "size": 30,
+    "design": "因子分层：7 章 × 3 难度（21）+ 多章（3）+ 指令（4）+ 批量 count=3（2）",
+    "chapter_names": [
+      "第1章 商业地产的基本概念",
+      "第2章 商业发展的历史和演变",
+      "第3章 商业地产的五大核心理论概述",
+      "第4章 商业地产经典理论与规模和组合定位",
+      "第5章 估值理论和资本化率以及资产管理的科学理念",
+      "第6章 以网络思维开启商业地产企业决策新思路",
+      "第7章 总结"
+    ],
+    "notes": [
+      "第1章 只有 5 个 chunk，hard 难度会被自然降采样，这正是真实场景",
+      "指令模式 4 条覆盖 概念/案例/计算/对比 四种风格"
+    ]
+  },
+  "cases": [
+    {"id": "ch1-e", "tier": "single",   "mode": "chapter", "chapters": ["第1章 商业地产的基本概念"], "qtype": "mcq",   "difficulty": "easy",   "count": 1},
+    {"id": "ch1-m", "tier": "single",   "mode": "chapter", "chapters": ["第1章 商业地产的基本概念"], "qtype": "short", "difficulty": "medium", "count": 1},
+    {"id": "ch1-h", "tier": "single",   "mode": "chapter", "chapters": ["第1章 商业地产的基本概念"], "qtype": "mcq",   "difficulty": "hard",   "count": 1},
+
+    {"id": "ch2-e", "tier": "single",   "mode": "chapter", "chapters": ["第2章 商业发展的历史和演变"], "qtype": "short", "difficulty": "easy",   "count": 1},
+    {"id": "ch2-m", "tier": "single",   "mode": "chapter", "chapters": ["第2章 商业发展的历史和演变"], "qtype": "mcq",   "difficulty": "medium", "count": 1},
+    {"id": "ch2-h", "tier": "single",   "mode": "chapter", "chapters": ["第2章 商业发展的历史和演变"], "qtype": "short", "difficulty": "hard",   "count": 1},
+
+    {"id": "ch3-e", "tier": "single",   "mode": "chapter", "chapters": ["第3章 商业地产的五大核心理论概述"], "qtype": "mcq",   "difficulty": "easy",   "count": 1},
+    {"id": "ch3-m", "tier": "single",   "mode": "chapter", "chapters": ["第3章 商业地产的五大核心理论概述"], "qtype": "short", "difficulty": "medium", "count": 1},
+    {"id": "ch3-h", "tier": "single",   "mode": "chapter", "chapters": ["第3章 商业地产的五大核心理论概述"], "qtype": "mcq",   "difficulty": "hard",   "count": 1},
+
+    {"id": "ch4-e", "tier": "single",   "mode": "chapter", "chapters": ["第4章 商业地产经典理论与规模和组合定位"], "qtype": "short", "difficulty": "easy",   "count": 1},
+    {"id": "ch4-m", "tier": "single",   "mode": "chapter", "chapters": ["第4章 商业地产经典理论与规模和组合定位"], "qtype": "mcq",   "difficulty": "medium", "count": 1},
+    {"id": "ch4-h", "tier": "single",   "mode": "chapter", "chapters": ["第4章 商业地产经典理论与规模和组合定位"], "qtype": "short", "difficulty": "hard",   "count": 1},
+
+    {"id": "ch5-e", "tier": "single",   "mode": "chapter", "chapters": ["第5章 估值理论和资本化率以及资产管理的科学理念"], "qtype": "mcq",   "difficulty": "easy",   "count": 1},
+    {"id": "ch5-m", "tier": "single",   "mode": "chapter", "chapters": ["第5章 估值理论和资本化率以及资产管理的科学理念"], "qtype": "short", "difficulty": "medium", "count": 1},
+    {"id": "ch5-h", "tier": "single",   "mode": "chapter", "chapters": ["第5章 估值理论和资本化率以及资产管理的科学理念"], "qtype": "mcq",   "difficulty": "hard",   "count": 1},
+
+    {"id": "ch6-e", "tier": "single",   "mode": "chapter", "chapters": ["第6章 以网络思维开启商业地产企业决策新思路"], "qtype": "short", "difficulty": "easy",   "count": 1},
+    {"id": "ch6-m", "tier": "single",   "mode": "chapter", "chapters": ["第6章 以网络思维开启商业地产企业决策新思路"], "qtype": "mcq",   "difficulty": "medium", "count": 1},
+    {"id": "ch6-h", "tier": "single",   "mode": "chapter", "chapters": ["第6章 以网络思维开启商业地产企业决策新思路"], "qtype": "short", "difficulty": "hard",   "count": 1},
+
+    {"id": "ch7-e", "tier": "single",   "mode": "chapter", "chapters": ["第7章 总结"], "qtype": "mcq",   "difficulty": "easy",   "count": 1},
+    {"id": "ch7-m", "tier": "single",   "mode": "chapter", "chapters": ["第7章 总结"], "qtype": "short", "difficulty": "medium", "count": 1},
+    {"id": "ch7-h", "tier": "single",   "mode": "chapter", "chapters": ["第7章 总结"], "qtype": "mcq",   "difficulty": "hard",   "count": 1},
+
+    {"id": "multi-ch35", "tier": "multi", "mode": "chapter",
+     "chapters": ["第3章 商业地产的五大核心理论概述", "第5章 估值理论和资本化率以及资产管理的科学理念"],
+     "qtype": "short", "difficulty": "hard", "count": 1},
+    {"id": "multi-ch46", "tier": "multi", "mode": "chapter",
+     "chapters": ["第4章 商业地产经典理论与规模和组合定位", "第6章 以网络思维开启商业地产企业决策新思路"],
+     "qtype": "mcq", "difficulty": "medium", "count": 1},
+    {"id": "multi-all",  "tier": "multi", "mode": "chapter",
+     "chapters": [
+       "第1章 商业地产的基本概念",
+       "第2章 商业发展的历史和演变",
+       "第3章 商业地产的五大核心理论概述",
+       "第4章 商业地产经典理论与规模和组合定位",
+       "第5章 估值理论和资本化率以及资产管理的科学理念",
+       "第6章 以网络思维开启商业地产企业决策新思路",
+       "第7章 总结"
+     ],
+     "qtype": "mcq", "difficulty": "hard", "count": 1},
+
+    {"id": "instr-cap-rate", "tier": "instruction", "mode": "instruction",
+     "instruction": "出一道考查 Cap Rate（资本化率）与估值倍数关系的题，要包含具体公式或换算。",
+     "qtype": "mcq", "difficulty": "easy", "count": 1},
+    {"id": "instr-westfield", "tier": "instruction", "mode": "instruction",
+     "instruction": "考一道关于西田集团悉尼项目从 7 亿到 56 亿估值跳跃的关键决策点的题。",
+     "qtype": "mcq", "difficulty": "hard", "count": 1},
+    {"id": "instr-kleiber", "tier": "instruction", "mode": "instruction",
+     "instruction": "考克莱伯 3/4 定律和购物中心规模上限的关系，需要把生物代谢类比到商业地产。",
+     "qtype": "short", "difficulty": "hard", "count": 1},
+    {"id": "instr-central-place", "tier": "instruction", "mode": "instruction",
+     "instruction": "考中心地理论中购物限程（range）与需求门槛（threshold）的概念区别。",
+     "qtype": "short", "difficulty": "medium", "count": 1},
+
+    {"id": "batch-ch3-mcq3", "tier": "batch", "mode": "chapter",
+     "chapters": ["第3章 商业地产的五大核心理论概述"],
+     "qtype": "mcq", "difficulty": "medium", "count": 3},
+    {"id": "batch-instr-net", "tier": "batch", "mode": "instruction",
+     "instruction": "考网络思维（无尺度网络、超边际决策、规模法则）相关的概念辨析。",
+     "qtype": "short", "difficulty": "medium", "count": 3}
+  ]
+}

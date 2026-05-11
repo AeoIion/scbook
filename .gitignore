@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+.env.local
+
+# 知识库 / 数据 / 缓存（书本素材与运行时数据不入库）
+chapters/
+chapters_explained/
+学习指南*.md
+00_总思维导图.md
+data/
+cache/
+*.sqlite
+*.db
+
+# 评测结果（运行时产物）
+eval/results/
+
+# 日志
+logs/
+*.log
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp

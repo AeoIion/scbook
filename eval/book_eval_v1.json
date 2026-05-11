@@ -1,0 +1,401 @@
+[
+  {
+    "id": "ch1_shopping_centre_definition",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "作者王玮自己给购物中心下了一个最简洁的定义，这个定义是什么？国际购物中心协会规定的购物中心净可租赁面积下限又是多少？",
+    "expected_points": [
+      "实施统一管理、分散经营的商业集合体",
+      "统一管理场所空间而自身并不介入零售经营",
+      "由零售商和服务商各自分散经营",
+      "国际购物中心协会规定净可租赁面积不低于2万平方英尺",
+      "约1860平方米"
+    ],
+    "expected_source_hints": ["第1章", "购物中心", "统一管理"],
+    "target_docs": ["chapters/ch1.md", "chapters_explained/ch1.md"]
+  },
+  {
+    "id": "ch1_invoice_test_department_store",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "去正大广场和第一八佰伴的优衣库分别买衣服，发票抬头会有什么不同？这背后体现了百货和购物中心怎样的本质差异？",
+    "expected_points": [
+      "正大广场买优衣库收到的发票是优衣库的公司开的",
+      "第一八佰伴买优衣库收到的发票是上海第一八佰伴有限公司开的",
+      "购物中心做的是场（出租空间），百货做的是商（自行经营）",
+      "百货实行联营制",
+      "百货是自行管理、自行经营，购物中心是统一管理、分散经营"
+    ],
+    "expected_source_hints": ["第1章", "正大广场", "第一八佰伴", "做场", "做商"],
+    "target_docs": ["chapters/ch1.md", "chapters_explained/ch1.md"]
+  },
+  {
+    "id": "ch1_commercial_vs_residential_real_estate",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "作者反复强调商业地产和住宅地产具有本质区别，这两种地产分别属于什么性质？它们的盈利模式公式怎么写？",
+    "expected_points": [
+      "商业地产是资产，住宅地产是生产",
+      "商业地产盈利模式：租金收入+资产增值",
+      "住宅地产盈利模式：销售收入-开发成本",
+      "商业地产估值=收益÷资本化率",
+      "商业地产是泛指所有的收租物业"
+    ],
+    "expected_source_hints": ["第1章", "商业地产", "住宅地产", "盈利模式"],
+    "target_docs": ["chapters/ch1.md"]
+  },
+  {
+    "id": "ch2_first_modern_shopping_centre_southdale",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "全世界第一家现代意义上的封闭式购物中心是哪一家？哪一年开业？开业时引入了哪两家百货主力店？",
+    "expected_points": [
+      "南谷购物中心（Southdale）",
+      "1956年开业",
+      "明尼阿波利斯郊外（明尼苏达）",
+      "代顿百货（Dayton）",
+      "唐纳森百货（Donaldson）",
+      "第一家全封闭和二层结构的购物中心"
+    ],
+    "expected_source_hints": ["第2章", "南谷", "代顿", "唐纳森", "1956"],
+    "target_docs": ["chapters/ch2.md", "chapters_explained/ch2.md"]
+  },
+  {
+    "id": "ch2_king_kullen_first_supermarket",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "现代超市的鼻祖是谁开的？哪一年开业？关键特征有哪些？",
+    "expected_points": [
+      "迈克尔·库伦（Michael Cullen）",
+      "1930年开业的库伦王国超市（King Kullen）",
+      "按品类分区方便顾客自助选择",
+      "增加了停车场",
+      "采用现金交易（取代之前的赊账）"
+    ],
+    "expected_source_hints": ["第2章", "库伦王国", "King Kullen", "1930"],
+    "target_docs": ["chapters/ch2.md", "chapters_explained/ch2.md"]
+  },
+  {
+    "id": "ch2_us_vs_australia_two_paths",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "美国购物中心和澳大利亚购物中心走出了两条完全不同的路，请用 What you want 和 What you need 概括它们的差异，并指出抗周期能力和销售坪效的差距。",
+    "expected_points": [
+      "美国是 What you want（时尚、奢侈、消费主义）",
+      "澳大利亚是 What you need（刚需、生活必需、家庭日常）",
+      "美国弹性系数大、抗周期弱",
+      "澳大利亚弹性系数小、抗周期强（被称为购物中心电厂）",
+      "澳大利亚销售坪效约10003澳元/m²全球第一",
+      "美国人均购物中心面积2.15m²，澳大利亚1.06m²"
+    ],
+    "expected_source_hints": ["第2章", "第4章", "What you need", "弹性系数"],
+    "target_docs": ["chapters/ch2.md", "chapters/ch4.md", "chapters_explained/ch4.md"]
+  },
+  {
+    "id": "ch3_central_place_christaller",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "中心地理论是谁在哪一年提出的？理论中的购物限程和需求门槛分别指什么？这两个概念在购物中心行业起到什么作用？",
+    "expected_points": [
+      "克里斯泰勒（W. Christaller）",
+      "1933年发表《德国南部的中心地》",
+      "购物限程是消费者愿意去一个中心地得到物品和服务的最远距离（消费者剩余为零）",
+      "需求门槛是商店为维持收支平衡所需要的最小销售量",
+      "限程定边界、门槛定规模",
+      "为区域型/次区域型/社区型/邻里型购物中心的分级奠定理论基础"
+    ],
+    "expected_source_hints": ["第3章", "中心地理论", "克里斯泰勒", "1933"],
+    "target_docs": ["chapters/ch3.md", "chapters_explained/ch3.md"]
+  },
+  {
+    "id": "ch3_hotelling_minimum_differentiation",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "霍特林的最小差异化理论是哪一年发表的？为什么同类零售商挤在一起反而都获益？这个理论与古诺、埃奇沃斯当时的主流观点有什么冲突？",
+    "expected_points": [
+      "霍特林（Hotelling）1929年发表《竞争的稳定性》（Stability in Competition）",
+      "零售竞争中存在质量、服务、偏好、信息等非价格因素",
+      "消费者有比较购物的天然需求，集聚减少搜寻成本和决策风险",
+      "1933年古诺和1925年埃奇沃斯认为单一低价零售商可以形成垄断",
+      "1956年代顿百货和唐纳森百货在南谷的同店销售双双增长是经典实证"
+    ],
+    "expected_source_hints": ["第3章", "霍特林", "Hotelling", "1929", "比较购物"],
+    "target_docs": ["chapters/ch3.md", "chapters_explained/ch3.md"]
+  },
+  {
+    "id": "ch3_shanghai_power_law_2019",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "2019年上海购物中心销售额拟合出来是哪一种分布？拟合公式是什么？前30名占了总销售的多少？平均值7亿元这条假设错在哪里？",
+    "expected_points": [
+      "幂律分布（二八分布），不是正态分布",
+      "拟合公式 Y = 33.6 X^(-1.5)",
+      "上海290个购物中心总销售额2010亿元",
+      "前30名销售累计1007亿元，超过总额的50%",
+      "平均7亿元（2010÷290）的假设带来系统性高估，至少200个购物中心达不到平均值",
+      "差距至少1倍"
+    ],
+    "expected_source_hints": ["第3章", "上海购物中心", "二八分布", "33.6", "2019"],
+    "target_docs": ["chapters/ch3.md", "chapters_explained/ch3.md"]
+  },
+  {
+    "id": "ch3_marx_land_rent_capitalization",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "马克思在《资本论》里提出的土地价格公式是什么？P、R、i 分别代表什么？这个公式和现代收益还原法有什么关系？",
+    "expected_points": [
+      "土地价格公式 P = R / i",
+      "P 代表土地价格",
+      "R 代表地租（土地所有者每年获得的收益）",
+      "i 代表货币的利息率",
+      "马克思认为价格不过是地租的资本化",
+      "这个公式接近现代不动产估价中收益法用资本化率计算地产价值的基本公式，奠定了收益还原法的理论基础"
+    ],
+    "expected_source_hints": ["第3章", "马克思", "资本论", "P=R/i", "地租资本化"],
+    "target_docs": ["chapters/ch3.md"]
+  },
+  {
+    "id": "ch4_shanghai_per_capita_warning_line",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "上海的人均购物中心面积从2006年到2020年怎么变化的？国内行业的警戒线一般是多少？为什么2013年后上海购物中心销售坪效呈抛物线下滑？",
+    "expected_points": [
+      "上海人均购物中心面积2006年约0.17 m²，2020年达到0.93 m²",
+      "国内人均购物中心面积警戒线一般是0.3 m²",
+      "上海已突破警戒线",
+      "2013年后销售增长跟不上规模扩大",
+      "上海购物中心平均销售坪效呈抛物线状下滑，2020年降至约0.78万元/m²"
+    ],
+    "expected_source_hints": ["第4章", "上海", "0.93", "0.3", "警戒线"],
+    "target_docs": ["chapters/ch4.md", "chapters_explained/ch4.md"]
+  },
+  {
+    "id": "ch4_us_vs_au_anchor_combination",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "美国区域型购物中心的百货黄金组合公式是什么？澳大利亚区域型购物中心的标配又是什么？两者背后的理论根据有什么不同？",
+    "expected_points": [
+      "美国黄金组合：1个低端百货+2个中端百货+1个高端百货（1+2+1）",
+      "美国不在区域型购物中心放置超市（西田美国除外）",
+      "澳大利亚标配：Woolworths + Coles 双超市并存（部分加 ALDI）",
+      "澳洲区域型超市数量平均2.1家，食品坪效达11111澳元/m²",
+      "美国遵循伊顿和利普西氏的禁止低价/便利商品进入的理论",
+      "澳洲应用霍特林的同类聚合理论 + 维托尼诺2012年的外部性量化"
+    ],
+    "expected_source_hints": ["第4章", "1+2+1", "Woolworths", "Coles", "维托尼诺"],
+    "target_docs": ["chapters/ch4.md", "chapters_explained/ch4.md"]
+  },
+  {
+    "id": "ch4_suning_yundian_negative_externality",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "苏宁2015年云店战略具体是怎么做的？面积从多少扩到多少？为什么作者认为这个战略是负外部性的典型反例？请用客单价、频次、目的性三件套分析。",
+    "expected_points": [
+      "苏宁电器原来约8000 m²，年销售1亿元，坪效1.25万元/m²，客单价约2500元，年客流约4万人次",
+      "云店把面积扩到12000 m²，加了便利店、简餐、儿童服装、儿童娱乐等",
+      "新增4000 m²按低客单价（约60-198元）品类需要约66.67万人次/年才能撑起",
+      "苏宁电器是高客单+低频次+强目的性，新增业态是低客单+高频次+弱目的性",
+      "客流溢出错配，电器主力店无法为非电器导流",
+      "形成小马拉大车的负外部性，规模、组合、外部性三错"
+    ],
+    "expected_source_hints": ["第4章", "苏宁云店", "2500", "8000", "12000"],
+    "target_docs": ["chapters/ch4.md", "chapters_explained/ch4.md"]
+  },
+  {
+    "id": "ch4_qibao_savor_market_positive_externality",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "上海七宝万科广场的赏味市集是怎么做正外部性的？店铺规模和坪效有什么特征？2018年租金涨幅是多少？",
+    "expected_points": [
+      "16家小食铺集中布置（区别于一般购物中心的分散布置）",
+      "单店面积仅约17-30 m²",
+      "全部是低客单价+高频次+冲动型购买（买了就走）",
+      "2017年坪效达到约11.58万元/m²",
+      "2018年租金上涨63.4%",
+      "比较购物效应放大，仍有6个商家排队等1个铺位"
+    ],
+    "expected_source_hints": ["第4章", "七宝万科", "赏味市集", "11.58", "63.4"],
+    "target_docs": ["chapters/ch4.md", "chapters_explained/ch4.md"]
+  },
+  {
+    "id": "ch5_three_valuation_methods",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "商业地产估值的三种基本方法分别是哪三种？它们各自的核心逻辑是什么？为什么购物中心估值最适合用其中的哪一种？",
+    "expected_points": [
+      "市场比较法：看邻居卖了多少，依据替代原理",
+      "成本重置法：重新盖一遍要多少，依据生产要素费用论",
+      "收益还原法：用未来收益反推现值",
+      "市场比较法不适合购物中心（购物中心之间会互相稀释）",
+      "成本重置法不适合商业地产（市场不认成本）",
+      "收益还原法最适合购物中心、写字楼、酒店等收租型物业"
+    ],
+    "expected_source_hints": ["第5章", "市场比较法", "成本重置法", "收益还原法"],
+    "target_docs": ["chapters/ch5.md", "chapters_explained/ch5.md"]
+  },
+  {
+    "id": "ch5_cap_rate_definition_and_components",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "资本化率（Cap Rate）的定义公式是什么？它由哪两部分构成？为什么 Cap Rate 减半，估值就翻倍？",
+    "expected_points": [
+      "资本化率 = 净营运收入NOI ÷ 资产价值",
+      "资产价值 = NOI ÷ Cap Rate",
+      "Cap Rate = 无风险利率 + 风险溢价",
+      "无风险利率参考10年期国债",
+      "风险溢价补偿现金流稳定性、区位、竞争、租户结构等多维风险",
+      "因为分子NOI不变，分母减半，价值就翻倍（如10%对应10倍乘数，5%对应20倍乘数）"
+    ],
+    "expected_source_hints": ["第5章", "资本化率", "Cap Rate", "无风险", "风险溢价"],
+    "target_docs": ["chapters/ch5.md", "chapters_explained/ch5.md"]
+  },
+  {
+    "id": "ch5_glen_melbourne_renovation_case",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "墨尔本格兰购物中心的挑空回填改造案例：投入多少？年新增租金多少？格兰的Cap Rate是多少？最终实现的资产增值（开发利润）是多少？为什么作者说这个项目应该批？",
+    "expected_points": [
+      "改造投入65万澳元（650,000）",
+      "新增稳定年租金5万澳元",
+      "项目收益率Yield = 5/65 ≈ 7.7%",
+      "格兰购物中心资本化率Cap Rate = 6.5%",
+      "实现价值 = 5万 ÷ 6.5% ≈ 76.9万澳元",
+      "开发利润 = 76.9万 - 65万 = 11.9万澳元",
+      "项目收益率高于Cap Rate超过1个百分点，应当批准"
+    ],
+    "expected_source_hints": ["第5章", "格兰", "墨尔本", "76.9", "6.5%"],
+    "target_docs": ["chapters/ch5.md", "chapters_explained/ch5.md"]
+  },
+  {
+    "id": "ch5_westfield_sydney_7_to_56",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "西田悉尼购物中心改造前后的估值变化非常戏剧性。请说出关键时间点上的估值和Cap Rate：2008年改造前、2010年改造后、2019年。改造投入多少？这个案例诠释了什么资产管理逻辑？",
+    "expected_points": [
+      "2008年改造前估值7亿澳元，Cap Rate 7.25%",
+      "2009年起西田投资9.3亿澳元（项目总成本19亿澳元）改造，分两期",
+      "2010年改造后估值26.8亿澳元，Cap Rate 5.60%",
+      "2019年估值56亿澳元，Cap Rate 4.00%",
+      "10年间估值约翻8倍",
+      "诠释了通过NOI提升和Cap Rate压缩双轮驱动资产增值",
+      "ZARA澳洲首店落户，西田悉尼成为西田全球最高销售坪效"
+    ],
+    "expected_source_hints": ["第5章", "西田悉尼", "Westfield", "7.25", "56亿"],
+    "target_docs": ["chapters/ch5.md", "chapters_explained/ch5.md"]
+  },
+  {
+    "id": "ch5_light_asset_critique",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "作者用《资本论》框架剖析国内热衷的轻资产模式。书中假设的20年案例里，投资人和服务方各自累积的资本变动数额是多少？为什么作者认为轻资产是一种高级劳务输出？",
+    "expected_points": [
+      "20年后投资人累积资本15.5亿元（10亿不变成本+5亿可变成本+0.5亿利润）",
+      "服务方累积约4.5亿元（按租金扣除可变成本后的剩余三七分成20年累计）",
+      "轻资产实际是不变成本投入为零、只提供可变资本即劳动服务",
+      "作者结论：轻资产背离了资本运动和价值积累的基本规律",
+      "为较小的会计利润而失去了巨大的经济利润",
+      "本质上是高级劳务输出，无法形成资产增值"
+    ],
+    "expected_source_hints": ["第5章", "轻资产", "15.5", "4.5", "资本论"],
+    "target_docs": ["chapters/ch5.md", "chapters_explained/ch5.md"]
+  },
+  {
+    "id": "ch6_power_law_kleiber_constraint",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "幂次法则的公式是什么？克莱伯定律对哺乳动物的代谢率给出了什么具体的次方关系？这两个法则结合起来，对购物中心行业流行的『做大做强』提出了什么警告？",
+    "expected_points": [
+      "幂次法则公式 Y = M·X^B",
+      "B 是幂指数，代表系统缩放的秩序或状态变量",
+      "B 大于 1 是超线性，等于 1 是线性，小于 1 是亚线性",
+      "克莱伯定律：哺乳动物代谢率随体重的 3/4 次方变化（亚线性）",
+      "做大有几何上限：能量增长跟不上细胞维护，体型有限度",
+      "凡有规模的事物皆有极限——做大做强有严格时间和条件限制"
+    ],
+    "expected_source_hints": ["第6章", "幂次法则", "克莱伯", "Kleiber", "3/4"],
+    "target_docs": ["chapters/ch6.md", "chapters_explained/ch6.md"]
+  },
+  {
+    "id": "ch6_henglong_power_law_2019",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "作者用2019年国内9个恒隆广场的租金数据怎么实证幂律分布？前两名占多少比重？为什么平均值在购物中心市场没意义？",
+    "expected_points": [
+      "2019年国内9个恒隆广场总租金收入约40.03亿元",
+      "排名第一第二的两个上海恒隆广场租金合计25.49亿元",
+      "上海两个项目占9个项目总租金的约70%",
+      "呈现典型的二八分布（幂律分布）",
+      "9个项目无一接近均值4.4亿元——平均值在幂律世界没有意义",
+      "幂指数小于零的反比例函数体现少数关键法则"
+    ],
+    "expected_source_hints": ["第6章", "恒隆", "二八分布", "40.03", "25.49"],
+    "target_docs": ["chapters/ch6.md", "chapters_explained/ch6.md"]
+  },
+  {
+    "id": "ch6_westfield_128_to_87",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "西田集团2005年开始实施『最好的城市做最好的购物中心』战略。10-15年间购物中心数量怎么变化？资产价值怎么变化？这个战略借力的两个城市缩放法则分别是什么？",
+    "expected_points": [
+      "2005年到2015年的10年间，购物中心总数从128个缩减到87个",
+      "购物中心价值不降反升，10年提高约2.5倍（15年累积达到3.5倍）",
+      "经济产出—人口规模：1.15次幂（超线性）",
+      "基础设施—人口规模：0.85次幂（亚线性）",
+      "把资金集中到伦敦、纽约、洛杉矶、圣何塞、米兰等顶级A类项目",
+      "卖掉C类D类购物中心",
+      "同时享受+15%超线性产出红利和-15%亚线性成本节约",
+      "规模是结果而不是目标"
+    ],
+    "expected_source_hints": ["第6章", "西田", "128", "87", "1.15", "0.85"],
+    "target_docs": ["chapters/ch6.md", "chapters_explained/ch6.md"]
+  },
+  {
+    "id": "ch7_schumpeter_secondary_wave_warning",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "熊彼特的两阶段和四阶段经济周期分别是什么？什么是次级波（Secondary Wave）？作者为什么说『真正可怕的不是疫情而是次级波』？",
+    "expected_points": [
+      "熊彼特两阶段周期：繁荣 + 衰退",
+      "四阶段周期：繁荣、衰退、萧条、复苏",
+      "次级波是繁荣期人们过度乐观、加杠杆扩张甚至投机，把繁荣顶部抬得过高累积的过量供给",
+      "若不主动消化次级波，复苏只能在低水平徘徊，无法突破上一轮繁荣点",
+      "会陷入萧条—复苏—再萧条—再复苏的低水平循环",
+      "作者认为宏观政策、企业战略和经济理论都需要正视次级波"
+    ],
+    "expected_source_hints": ["第7章", "熊彼特", "次级波", "繁荣点", "复苏"],
+    "target_docs": ["chapters/ch7.md", "chapters_explained/ch7.md"]
+  },
+  {
+    "id": "ch7_china_9000_sc_projection",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "作者用2019-2020年6000家购物中心做基数，推演到9000家时国内购物中心总销售额会落在什么区间？乐观和悲观情景的具体公式和数值是多少？这对中等规模开发商有什么启示？",
+    "expected_points": [
+      "现状基数为6000个购物中心",
+      "未来基数推演为9000个购物中心",
+      "乐观情景（无疫情）：Y ≈ ∫174x^k19 dx 约4.4万亿元，单店均值跌至约4.9亿元",
+      "悲观情景（受疫情）：Y ≈ ∫255x^k20 dx 约2.4万亿元，单店均值跌至约2.7亿元",
+      "规模扩50%，销售额提升仅25%（乐观）甚至20%（悲观）",
+      "幂次法则下单店产出反而降三成以上",
+      "启示：要质量不要速度，避开中间地带"
+    ],
+    "expected_source_hints": ["第7章", "9000", "4.4万亿", "2.4万亿", "幂次法则"],
+    "target_docs": ["chapters/ch7.md", "chapters_explained/ch7.md"]
+  },
+  {
+    "id": "ch7_three_30_year_long_wave",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "question": "作者把新中国成立至今的发展概括为3个30年长波，每个30年的时间段和定位分别是什么？第三个30年中国会扮演什么全球角色？",
+    "expected_points": [
+      "第1个30年（1949—1979年）：中国是封闭的，与世界基本无关",
+      "第2个30年（1979—2009年）：改革开放，中国成为世界最大的工厂",
+      "第3个30年（2009—2039年）：正在经历的阶段",
+      "第三个30年里中国一定会成为全球最大的消费市场",
+      "购物中心行业要从规模和速度转向质量和效益",
+      "需要以崭新的网络思维和经典科学的购物中心理论开创下一个景气繁荣周期"
+    ],
+    "expected_source_hints": ["第7章", "3 个 30 年", "第三个 30 年", "1949", "2039"],
+    "target_docs": ["chapters/ch7.md", "chapters_explained/ch7.md"]
+  }
+]

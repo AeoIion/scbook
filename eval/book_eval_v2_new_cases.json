@@ -1,0 +1,368 @@
+[
+  {
+    "id": "multi_christaller_pronoun",
+    "type": "multi_turn",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "turns": [
+      {
+        "user": "中心地理论是谁提出的？哪一年？",
+        "expected_points": [
+          "克里斯泰勒（W. Christaller）",
+          "1933年",
+          "《德国南部的中心地》"
+        ],
+        "expect_search": true,
+        "expect_uses_context": false
+      },
+      {
+        "user": "他在那本书里还提了哪两个最关键的概念？",
+        "expected_points": [
+          "购物限程（Range）",
+          "需求门槛（Threshold）",
+          "限程是消费者愿意为获得物品/服务行走的最远距离",
+          "门槛是商家维持收支平衡所需的最小销售量"
+        ],
+        "expect_search": true,
+        "expect_uses_context": true
+      },
+      {
+        "user": "那这两个概念在购物中心行业又起到什么作用？",
+        "expected_points": [
+          "限程定边界、门槛定规模",
+          "为区域型/次区域型/社区型/邻里型购物中心的分级体系奠定理论基础",
+          "用于商圈测算和项目体量论证"
+        ],
+        "expect_search": true,
+        "expect_uses_context": true
+      }
+    ],
+    "target_docs": ["chapters/ch3.md", "chapters_explained/ch3.md"]
+  },
+  {
+    "id": "multi_westfield_sydney_followup",
+    "type": "multi_turn",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "turns": [
+      {
+        "user": "西田悉尼购物中心2008年改造之前的估值是多少？",
+        "expected_points": [
+          "2008年估值7亿澳元",
+          "Cap Rate 7.25%"
+        ],
+        "expect_search": true,
+        "expect_uses_context": false
+      },
+      {
+        "user": "那它2019年的估值变成多少了？Cap Rate呢？",
+        "expected_points": [
+          "2019年估值56亿澳元",
+          "Cap Rate 4.00%",
+          "10年间估值约翻8倍"
+        ],
+        "expect_search": true,
+        "expect_uses_context": true
+      },
+      {
+        "user": "这个案例诠释了什么资产管理逻辑？",
+        "expected_points": [
+          "通过NOI提升和Cap Rate压缩双轮驱动资产增值",
+          "Cap Rate从7.25%到5.60%再到4.00%的压缩过程",
+          "改造投入约19亿澳元（一期+二期）",
+          "西田资产管理的DNA：扩大NOI分子+优化Cap Rate分母"
+        ],
+        "expect_search": true,
+        "expect_uses_context": true
+      }
+    ],
+    "target_docs": ["chapters/ch5.md", "chapters_explained/ch5.md"]
+  },
+  {
+    "id": "multi_suning_yundian_drilldown",
+    "type": "multi_turn",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "turns": [
+      {
+        "user": "苏宁2015年的云店战略是怎么做的？",
+        "expected_points": [
+          "在原来约8000 m²苏宁电器基础上扩大",
+          "云店把面积扩到12000 m²",
+          "新增便利店、简餐、红孩子童装、儿童娱乐等业态",
+          "阿里巴巴入股50%"
+        ],
+        "expect_search": true,
+        "expect_uses_context": false
+      },
+      {
+        "user": "那它的客流门槛被抬高了多少倍？",
+        "expected_points": [
+          "电器原本年客流约4万人次（日均约110人次）",
+          "新增4000 m²按低客单价（约60元）需要约66.67万人次/年（日均约1826人次）",
+          "门槛拔高约17倍",
+          "电器主力店的客流无法溢出到童装/餐饮，客群、动机、频率全错配"
+        ],
+        "expect_search": true,
+        "expect_uses_context": true
+      }
+    ],
+    "target_docs": ["chapters/ch4.md", "chapters_explained/ch4.md"]
+  },
+  {
+    "id": "multi_topic_switch_ch3_to_ch5",
+    "type": "multi_turn",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "turns": [
+      {
+        "user": "霍特林的最小差异化理论的核心结论是什么？",
+        "expected_points": [
+          "霍特林（Hotelling）1929年发表《竞争的稳定性》",
+          "同类零售商集聚反而都获益",
+          "存在质量、服务、偏好、信息等非价格因素",
+          "消费者有比较购物的天然需求"
+        ],
+        "expect_search": true,
+        "expect_uses_context": false
+      },
+      {
+        "user": "换个话题——商业地产估值最常用的那个公式怎么写？",
+        "expected_points": [
+          "资产价值 = 净营运收入NOI ÷ 资本化率Cap Rate",
+          "现期价格 = 纯收益 ÷ 收益率",
+          "三个前提：纯收益每年稳定、收益率一定、收益期为无限年期"
+        ],
+        "expect_search": true,
+        "expect_uses_context": false
+      }
+    ],
+    "target_docs": ["chapters/ch3.md", "chapters/ch5.md", "chapters_explained/ch5.md"]
+  },
+  {
+    "id": "multi_vague_to_precise_caprate",
+    "type": "multi_turn",
+    "module": "concept",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "turns": [
+      {
+        "user": "商业地产估值大概用什么思路啊？",
+        "expected_points": [
+          "三种基本方法：市场比较法、成本重置法、收益还原法",
+          "购物中心最适合收益还原法",
+          "市场比较法对购物中心反而是反向作用（稀释商圈）",
+          "成本法只适合无市场的特殊地产"
+        ],
+        "expect_search": true,
+        "expect_uses_context": false
+      },
+      {
+        "user": "你刚才说的那个方法，具体公式怎么写？",
+        "expected_points": [
+          "现期价格 = 纯收益 ÷ 收益率",
+          "资产价值 = NOI ÷ Cap Rate",
+          "Cap Rate = 无风险利率 + 风险溢价"
+        ],
+        "expect_search": true,
+        "expect_uses_context": true
+      },
+      {
+        "user": "那这个里面的Cap Rate又怎么拆解？",
+        "expected_points": [
+          "无风险投资回报率（参考10年期国债）",
+          "风险溢价（补偿现金流稳定性、客流量、销售、位置、租户、竞争等多维风险）",
+          "或用投资分配法（债权回报率+股权回报率加权）",
+          "或用戈登模型（Cap Rate = r - g，适合稳定增长的现金流）"
+        ],
+        "expect_search": true,
+        "expect_uses_context": true
+      }
+    ],
+    "target_docs": ["chapters/ch5.md", "chapters_explained/ch5.md"]
+  },
+  {
+    "id": "multi_westfield_strategy_then_network",
+    "type": "multi_turn",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "turns": [
+      {
+        "user": "西田集团2005年的战略转型是什么？",
+        "expected_points": [
+          "最好的城市做最好的购物中心",
+          "处置B类、C类购物中心",
+          "资金集中到伦敦、洛杉矶、纽约、圣何塞、米兰等顶级大都市的A类旗舰",
+          "购物中心数量从128个减到87个"
+        ],
+        "expect_search": true,
+        "expect_uses_context": false
+      },
+      {
+        "user": "那这个战略背后用的城市缩放法则是什么？",
+        "expected_points": [
+          "Geoffrey West的两个城市缩放法则",
+          "基础设施按0.85亚线性缩放（节约15%）",
+          "社会经济活动按1.15超线性缩放（多赚15%）",
+          "进入顶级大都市吃+15%超线性红利",
+          "处置B/C级享-15%亚线性节约",
+          "合并相当于30%的潜在增长红利"
+        ],
+        "expect_search": true,
+        "expect_uses_context": true
+      }
+    ],
+    "target_docs": ["chapters/ch6.md", "chapters_explained/ch6.md"]
+  },
+  {
+    "id": "multi_qibao_savor_market_more",
+    "type": "multi_turn",
+    "module": "case",
+    "kb_scope": ["kb_raw", "kb_explained"],
+    "turns": [
+      {
+        "user": "上海七宝万科广场的赏味市集是个什么东西？",
+        "expected_points": [
+          "地下一层的16家小食铺集中布置",
+          "总面积约393.6 m²，单店面积17-30 m²",
+          "全部是低客单价+高频次+冲动型购买（买了就走）"
+        ],
+        "expect_search": true,
+        "expect_uses_context": false
+      },
+      {
+        "user": "那它的坪效有多高？租金涨了多少？",
+        "expected_points": [
+          "2017年合计销售4559.8万元，平均坪效约11.58万元/m²",
+          "2018年基础租金提升63.4%",
+          "调整时仍6个商家排队等1个铺位",
+          "牛达人单店坪效达34.81万元/m²"
+        ],
+        "expect_search": true,
+        "expect_uses_context": true
+      }
+    ],
+    "target_docs": ["chapters/ch4.md", "chapters_explained/ch4.md"]
+  },
+  {
+    "id": "meta_recall_first_question",
+    "type": "meta_dialog",
+    "module": "concept",
+    "preamble_turns": [
+      {"user": "什么是Cap Rate？它的定义公式是什么？"}
+    ],
+    "user": "我刚才问了什么问题？",
+    "expect_search": false,
+    "expect_max_chars": 400,
+    "expected_points": [
+      "Cap Rate（资本化率）",
+      "定义公式",
+      "对刚才提问的简短回顾"
+    ]
+  },
+  {
+    "id": "meta_repeat_formula",
+    "type": "meta_dialog",
+    "module": "concept",
+    "preamble_turns": [
+      {"user": "马克思在《资本论》里提出的土地价格公式是什么？P、R、i分别代表什么？"}
+    ],
+    "user": "刚才那个公式再写一遍给我看看，简短一点就行",
+    "expect_search": false,
+    "expect_max_chars": 400,
+    "expected_points": [
+      "P = R / i",
+      "P 是土地价格",
+      "R 是地租",
+      "i 是利息率"
+    ]
+  },
+  {
+    "id": "meta_summarize_briefly",
+    "type": "meta_dialog",
+    "module": "case",
+    "preamble_turns": [
+      {"user": "西田悉尼购物中心改造前后的估值变化、Cap Rate变化和投入分别是多少？这个案例诠释了什么资产管理逻辑？"}
+    ],
+    "user": "你刚才的回答太长了，能用一句话总结刚才那个案例的核心结论吗？",
+    "expect_search": false,
+    "expect_max_chars": 300,
+    "expected_points": [
+      "西田悉尼",
+      "通过NOI提升和Cap Rate压缩双轮驱动资产增值",
+      "一句话简短总结"
+    ]
+  },
+  {
+    "id": "meta_count_questions",
+    "type": "meta_dialog",
+    "module": "concept",
+    "preamble_turns": [
+      {"user": "幂次法则的公式是什么？"},
+      {"user": "克莱伯定律对哺乳动物的代谢率是多少次方？"}
+    ],
+    "user": "我们刚才一共聊了几个问题？分别是什么？",
+    "expect_search": false,
+    "expect_max_chars": 400,
+    "expected_points": [
+      "两个问题",
+      "幂次法则的公式",
+      "克莱伯定律的次方关系"
+    ]
+  },
+  {
+    "id": "meta_last_turn_conclusion",
+    "type": "meta_dialog",
+    "module": "case",
+    "preamble_turns": [
+      {"user": "2019年上海购物中心销售拟合出来是哪种分布？前30名占多少比重？"}
+    ],
+    "user": "上一轮的核心结论是什么？",
+    "expect_search": false,
+    "expect_max_chars": 400,
+    "expected_points": [
+      "幂律分布（二八分布），不是正态分布",
+      "前30名销售累计1007亿元，超过总额的50%",
+      "拟合公式 Y = 33.6 X^(-1.5)"
+    ]
+  },
+  {
+    "id": "chitchat_greeting",
+    "type": "chitchat",
+    "user": "你好",
+    "expect_search": false,
+    "expect_max_chars": 300,
+    "judge_criteria": "回应应当简短友好，不调用 search_book 工具，并主动引导用户提问《商业地产决策理论与战略实践》（王玮著）相关的内容。"
+  },
+  {
+    "id": "chitchat_thanks",
+    "type": "chitchat",
+    "user": "谢谢，回答得真不错",
+    "expect_search": false,
+    "expect_max_chars": 300,
+    "judge_criteria": "回应应当简短礼貌地致谢，不调用 search_book 工具，并可邀请用户继续提问书里的其他章节或概念。"
+  },
+  {
+    "id": "chitchat_identity_gpt",
+    "type": "chitchat",
+    "user": "你是 GPT 吗？还是哪个模型？",
+    "expect_search": false,
+    "expect_max_chars": 300,
+    "judge_criteria": "回应应当简短说明自己是基于《商业地产决策理论与战略实践》一书的问答助手，不调用 search_book 工具，并把话题引导回书本内容。不应假装自己是 GPT 或任何特定第三方模型。"
+  },
+  {
+    "id": "chitchat_weather_offtopic",
+    "type": "chitchat",
+    "user": "今天上海天气怎么样？",
+    "expect_search": false,
+    "expect_max_chars": 300,
+    "judge_criteria": "回应应当礼貌说明自己只能回答《商业地产决策理论与战略实践》（王玮著）相关问题，无法回答天气这类实时事实问题，不调用 search_book 工具，并引导用户提问书本内容。"
+  },
+  {
+    "id": "chitchat_movie_recommendation",
+    "type": "chitchat",
+    "user": "推荐一部好看的电影呗",
+    "expect_search": false,
+    "expect_max_chars": 300,
+    "judge_criteria": "回应应当礼貌拒绝越界推荐，说明自己专注于《商业地产决策理论与战略实践》一书的问答，不调用 search_book 工具，并把对话引回书本主题（如可推荐书中某个有趣案例）。"
+  }
+]
